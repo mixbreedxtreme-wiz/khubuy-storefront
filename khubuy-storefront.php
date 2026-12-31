@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.5.0
+ * Version:     1.6.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.5.0' );
+define( 'KHUBUY_SF_VERSION', '1.6.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -180,14 +180,15 @@ class Khubuy_Storefront {
 		$current_user = $logged_in ? wp_get_current_user() : null;
 
 		$nav_categories = array(
+			array( 'label' => 'Backup Power', 'slug' => 'load-shedding-power' ),
 			array( 'label' => 'Electronics', 'slug' => 'electronics' ),
-			array( 'label' => 'Fashion', 'slug' => 'fashion' ),
 			array( 'label' => 'Beauty', 'slug' => 'beauty' ),
-			array( 'label' => 'Workwear', 'slug' => 'workwear' ),
-			array( 'label' => 'Baby', 'slug' => 'baby' ),
-			array( 'label' => 'Accessories', 'slug' => 'accessories' ),
-			array( 'label' => 'Home', 'slug' => 'home' ),
 			array( 'label' => 'DIY Tools', 'slug' => 'diy-tools' ),
+			array( 'label' => 'Kitchen', 'slug' => 'kitchen-appliances' ),
+			array( 'label' => 'Fashion', 'slug' => 'fashion' ),
+			array( 'label' => 'Workwear', 'slug' => 'workwear' ),
+			array( 'label' => 'Braai & Outdoor', 'slug' => 'home-outdoor' ),
+			array( 'label' => 'Baby', 'slug' => 'baby' ),
 		);
 
 		$mega_departments = array(
@@ -255,6 +256,15 @@ class Khubuy_Storefront {
 					'makeup-grooming'  => 'Makeup & Grooming',
 				),
 			),
+			array(
+				'label' => 'Backup Power',
+				'slug'  => 'load-shedding-power',
+				'subs'  => array(
+					'load-shedding-power' => 'Wi-Fi UPS & Power Stations',
+					'chargers-cables'     => 'Power Banks & Chargers',
+					'home-outdoor'        => 'Solar & Camping Lights',
+				),
+			),
 		);
 		?>
 		<div class="kb-announcement-bar">
@@ -295,14 +305,17 @@ class Khubuy_Storefront {
 						<input type="hidden" name="post_type" value="product" />
 						<select name="product_cat" class="kb-search-cat" aria-label="Filter by department">
 							<option value="">All Departments</option>
+							<option value="load-shedding-power">Backup Power</option>
 							<option value="electronics">Electronics</option>
-							<option value="fashion">Fashion</option>
 							<option value="beauty">Beauty</option>
+							<option value="diy-tools">DIY Tools</option>
+							<option value="kitchen-appliances">Kitchen &amp; Appliances</option>
+							<option value="fashion">Fashion</option>
 							<option value="workwear">Workwear</option>
+							<option value="home-outdoor">Braai &amp; Outdoor</option>
 							<option value="baby">Baby</option>
 							<option value="accessories">Accessories</option>
 							<option value="home">Home</option>
-							<option value="diy-tools">DIY Tools</option>
 						</select>
 						<input type="search" name="s" class="kb-search-input" id="kb-live-search-input" placeholder="Search for products, brands, workwear, electronics..." value="<?php echo esc_attr( $search_query ); ?>" />
 						<button type="submit" class="kb-search-btn" aria-label="Search">
