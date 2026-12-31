@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.4.0
+ * Version:     1.5.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.4.0' );
+define( 'KHUBUY_SF_VERSION', '1.5.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -182,11 +182,12 @@ class Khubuy_Storefront {
 		$nav_categories = array(
 			array( 'label' => 'Electronics', 'slug' => 'electronics' ),
 			array( 'label' => 'Fashion', 'slug' => 'fashion' ),
+			array( 'label' => 'Beauty', 'slug' => 'beauty' ),
 			array( 'label' => 'Workwear', 'slug' => 'workwear' ),
 			array( 'label' => 'Baby', 'slug' => 'baby' ),
 			array( 'label' => 'Accessories', 'slug' => 'accessories' ),
 			array( 'label' => 'Home', 'slug' => 'home' ),
-			array( 'label' => 'Tools', 'slug' => 'diy-tools' ),
+			array( 'label' => 'DIY Tools', 'slug' => 'diy-tools' ),
 		);
 
 		$mega_departments = array(
@@ -245,6 +246,15 @@ class Khubuy_Storefront {
 					'home-outdoor'       => 'Home & Outdoor',
 				),
 			),
+			array(
+				'label' => 'Beauty',
+				'slug'  => 'beauty',
+				'subs'  => array(
+					'skincare-serums'  => 'Skincare & Serums',
+					'haircare-styling' => 'Haircare & Styling',
+					'makeup-grooming'  => 'Makeup & Grooming',
+				),
+			),
 		);
 		?>
 		<div class="kb-announcement-bar">
@@ -287,10 +297,12 @@ class Khubuy_Storefront {
 							<option value="">All Departments</option>
 							<option value="electronics">Electronics</option>
 							<option value="fashion">Fashion</option>
+							<option value="beauty">Beauty</option>
 							<option value="workwear">Workwear</option>
 							<option value="baby">Baby</option>
 							<option value="accessories">Accessories</option>
 							<option value="home">Home</option>
+							<option value="diy-tools">DIY Tools</option>
 						</select>
 						<input type="search" name="s" class="kb-search-input" id="kb-live-search-input" placeholder="Search for products, brands, workwear, electronics..." value="<?php echo esc_attr( $search_query ); ?>" />
 						<button type="submit" class="kb-search-btn" aria-label="Search">
