@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.1.0' );
+define( 'KHUBUY_SF_VERSION', '1.2.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -165,11 +165,17 @@ class Khubuy_Storefront {
 
 		$cart_count   = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
 		$account_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+		$login_url    = add_query_arg( 'kb_auth', 'login', $account_url );
+		$register_url = add_query_arg( 'kb_auth', 'register', $account_url ) . '#kb-register';
+		$logout_url   = function_exists( 'wc_logout_url' ) ? wc_logout_url() : wp_logout_url( home_url( '/' ) );
+		$orders_url   = function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $account_url;
 		$cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
 		$shop_url     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 		$wishlist_url = home_url( '/wishlist/' );
 		$deals_url    = home_url( '/deals/' );
 		$search_query = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		$logged_in    = is_user_logged_in();
+		$current_user = $logged_in ? wp_get_current_user() : null;
 
 		$nav_categories = array(
 			array( 'label' => 'Electronics', 'slug' => 'electronics' ),
@@ -248,7 +254,16 @@ class Khubuy_Storefront {
 				<div class="kb-announcement-links">
 					<a href="<?php echo esc_url( home_url( '/shipping-delivery/' ) ); ?>">Delivery Info</a>
 					<a href="<?php echo esc_url( home_url( '/returns-refunds/' ) ); ?>">Easy Returns</a>
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Help &amp; Contact</a>
+					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Help</a>
+					<span class="kb-top-divider" aria-hidden="true">|</span>
+					<?php if ( $logged_in ) : ?>
+						<a href="<?php echo esc_url( $orders_url ); ?>" class="kb-top-auth-link">Orders</a>
+						<a href="<?php echo esc_url( $account_url ); ?>" class="kb-top-auth-link kb-top-auth-accent">My Account</a>
+						<a href="<?php echo esc_url( $logout_url ); ?>" class="kb-top-auth-link">Logout</a>
+					<?php else : ?>
+						<a href="<?php echo esc_url( $login_url ); ?>" class="kb-top-auth-link">Login</a>
+						<a href="<?php echo esc_url( $register_url ); ?>" class="kb-top-auth-link kb-top-auth-accent">Register</a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -284,10 +299,22 @@ class Khubuy_Storefront {
 					</form>
 
 					<div class="kb-header-actions">
-						<a href="<?php echo esc_url( $account_url ); ?>" class="kb-action-link kb-action-account">
-							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-							<span><?php echo is_user_logged_in() ? 'Account' : 'Sign In'; ?></span>
-						</a>
+						<?php if ( $logged_in ) : ?>
+							<a href="<?php echo esc_url( $account_url ); ?>" class="kb-action-link kb-action-account">
+								<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+								<span><?php echo esc_html( $current_user && $current_user->first_name ? 'Hi, ' . $current_user->first_name : 'My Account' ); ?></span>
+							</a>
+						<?php else : ?>
+							<div class="kb-auth-buttons">
+								<a href="<?php echo esc_url( $login_url ); ?>" class="kb-action-link kb-btn-login">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+									<span>Login</span>
+								</a>
+								<a href="<?php echo esc_url( $register_url ); ?>" class="kb-btn-register">
+									Register
+								</a>
+							</div>
+						<?php endif; ?>
 
 						<a href="<?php echo esc_url( $wishlist_url ); ?>" class="kb-action-link kb-action-wishlist" aria-label="Wishlist">
 							<span class="kb-icon-badge-wrap">
@@ -379,7 +406,14 @@ class Khubuy_Storefront {
 				<a href="<?php echo esc_url( $deals_url ); ?>" class="kb-drawer-link kb-drawer-deals">&#128293; Today's Flash Deals</a>
 
 				<p class="kb-drawer-section-title">Your Account</p>
-				<a href="<?php echo esc_url( $account_url ); ?>" class="kb-drawer-link"><?php echo is_user_logged_in() ? 'My Account & Orders' : 'Sign In / Register'; ?></a>
+				<?php if ( $logged_in ) : ?>
+					<a href="<?php echo esc_url( $account_url ); ?>" class="kb-drawer-link">My Account</a>
+					<a href="<?php echo esc_url( $orders_url ); ?>" class="kb-drawer-link">My Orders</a>
+					<a href="<?php echo esc_url( $logout_url ); ?>" class="kb-drawer-link">Logout</a>
+				<?php else : ?>
+					<a href="<?php echo esc_url( $login_url ); ?>" class="kb-drawer-link">Login</a>
+					<a href="<?php echo esc_url( $register_url ); ?>" class="kb-drawer-link kb-drawer-deals">Create Account (Register)</a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( $wishlist_url ); ?>" class="kb-drawer-link">My Wishlist</a>
 				<a href="<?php echo esc_url( $cart_url ); ?>" class="kb-drawer-link">Shopping Cart</a>
 
