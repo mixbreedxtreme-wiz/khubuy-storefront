@@ -130,11 +130,12 @@ class Khubuy_Shortcodes {
 	}
 
 	/**
-	 * Full Khubuy Brand Identity Homepage ([khubuy_homepage]).
-	 * Exact section order:
-	 * Hero Banner -> Categories (6 Core) -> Flash Deals -> Featured Products ->
-	 * Top Brands -> Workwear Specials -> Baby Deals -> Electronics ->
-	 * Why Shop Khubuy -> Newsletter.
+	 * Full Khubuy Homepage ([khubuy_homepage]).
+	 * Hero Banner -> Top Brands -> Today's Flash Deals -> What's Hot on Khubuy ->
+	 * Load-Shedding & Backup Power -> What's Hot in Beauty -> In-Demand DIY Tools ->
+	 * Kitchen Heroes -> Street Style & Fashion -> Tough Workwear -> Braai & Outdoor ->
+	 * Level-Up Gaming & Audio -> Little Legends Baby -> Smart Tech & Everyday Gear ->
+	 * Electronics & Tech -> Why Shop Khubuy -> Newsletter.
 	 */
 	public static function render_homepage() {
 		$opts      = Khubuy_Storefront::get_options();
@@ -142,47 +143,8 @@ class Khubuy_Shortcodes {
 		$deals_url = home_url( '/deals/' );
 		$threshold = (float) $opts['free_shipping_threshold'];
 
-		$core_categories = array(
-			array(
-				'slug'  => 'fashion',
-				'name'  => 'Fashion',
-				'sub'   => 'Men, Women & Kids',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
-			),
-			array(
-				'slug'  => 'workwear',
-				'name'  => 'Workwear',
-				'sub'   => 'Safety Boots & PPE',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h0"/><path d="M14 6h0a6 6 0 0 1 6 6v3"/></svg>',
-			),
-			array(
-				'slug'  => 'baby',
-				'name'  => 'Baby',
-				'sub'   => 'Strollers, Care & Toys',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3a2 2 0 0 0-2 2c0 1.1.9 2 2 2"/></svg>',
-			),
-			array(
-				'slug'  => 'electronics',
-				'name'  => 'Electronics',
-				'sub'   => 'Tech, Audio & Gaming',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
-			),
-			array(
-				'slug'  => 'accessories',
-				'name'  => 'Accessories',
-				'sub'   => 'Watches, Bags & Power',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13.5 13.5"/><path d="M16.51 7.35l-.35-3.83a2 2 0 0 0-2-1.82H9.83a2 2 0 0 0-2 1.82l-.35 3.83m.01 9.3l.35 3.83a2 2 0 0 0 2 1.82h4.35a2 2 0 0 0 2-1.82l.35-3.83"/></svg>',
-			),
-			array(
-				'slug'  => 'home',
-				'name'  => 'Home',
-				'sub'   => 'Kitchen, DIY & Tools',
-				'icon'  => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-			),
-		);
-
-		$on_sale_ids   = function_exists( 'wc_get_product_ids_on_sale' ) ? wc_get_product_ids_on_sale() : array();
-		$flash_deals   = ! empty( $on_sale_ids )
+		$on_sale_ids = function_exists( 'wc_get_product_ids_on_sale' ) ? wc_get_product_ids_on_sale() : array();
+		$flash_deals = ! empty( $on_sale_ids )
 			? self::get_products( array( 'include' => array_slice( $on_sale_ids, 0, 8 ), 'limit' => 4 ) )
 			: self::get_products( array( 'limit' => 4, 'orderby' => 'date', 'order' => 'DESC' ) );
 
@@ -191,7 +153,6 @@ class Khubuy_Shortcodes {
 			$flash_ids[] = $fp->get_id();
 		}
 
-		// What's Hot on Khubuy: popular/trending picks (avoid repeating the exact Flash Deals row when possible).
 		$whats_hot = self::get_products(
 			array(
 				'limit'   => 4,
@@ -204,11 +165,119 @@ class Khubuy_Shortcodes {
 			$whats_hot = self::get_products( array( 'limit' => 4, 'orderby' => 'popularity', 'order' => 'DESC' ) );
 		}
 
-		$beauty_list   = self::get_products( array( 'category' => array( 'beauty' ), 'limit' => 4 ) );
-		$diy_list      = self::get_products( array( 'category' => array( 'diy-tools' ), 'limit' => 4 ) );
-		$workwear_list = self::get_products( array( 'category' => array( 'workwear' ), 'limit' => 4 ) );
-		$baby_list     = self::get_products( array( 'category' => array( 'baby' ), 'limit' => 4 ) );
-		$elec_list     = self::get_products( array( 'category' => array( 'electronics' ), 'limit' => 4 ) );
+		// Catchy, unique Khubuy department showcases (replacing the generic category icon grid).
+		$department_showcases = array(
+			array(
+				'pill'       => '&#9889; POWER READY',
+				'pill_class' => 'kb-pill-dark-orange',
+				'title'      => 'Load-Shedding & Backup Power',
+				'subtitle'   => 'Mini Wi-Fi UPS units, power stations, solar lights & surge protection built for SA',
+				'cats'       => array( 'load-shedding-power' ),
+				'link_slug'  => 'load-shedding-power',
+				'link_text'  => 'Shop Backup Power',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
+				'pill'       => '&#10024; BEAUTY PICKS',
+				'pill_class' => 'kb-beauty-pill',
+				'title'      => "What's Hot in Beauty",
+				'subtitle'   => 'Trending skincare, haircare & everyday beauty favourites in South Africa',
+				'cats'       => array( 'beauty' ),
+				'link_slug'  => 'beauty',
+				'link_text'  => 'Shop Beauty',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
+				'pill'       => '&#128295; MOST DEMANDED',
+				'pill_class' => 'kb-diy-pill',
+				'title'      => 'In-Demand DIY Tools',
+				'subtitle'   => 'Cordless drills, 120-piece toolkits, pressure washers & workshop essentials',
+				'cats'       => array( 'diy-tools' ),
+				'link_slug'  => 'diy-tools',
+				'link_text'  => 'Shop DIY Tools',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
+				'pill'       => '&#127859; KITCHEN HEROES',
+				'pill_class' => 'kb-beauty-pill',
+				'title'      => 'Kitchen Heroes & Smart Appliances',
+				'subtitle'   => 'Air fryers, barista espresso makers, blenders & time-saving favourites',
+				'cats'       => array( 'kitchen-appliances' ),
+				'link_slug'  => 'kitchen-appliances',
+				'link_text'  => 'Shop Kitchen',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
+				'pill'       => '&#128095; NEW SEASON',
+				'pill_class' => 'kb-pill-dark-orange',
+				'title'      => 'Street Style & Fresh Fashion',
+				'subtitle'   => 'Everyday South African streetwear, jackets, chinos & sneakers in stock now',
+				'cats'       => array( 'fashion' ),
+				'link_slug'  => 'fashion',
+				'link_text'  => 'Shop Fashion',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
+				'pill'       => '&#129466; SITE READY',
+				'pill_class' => 'kb-diy-pill',
+				'title'      => 'Tough Workwear & Safety Specials',
+				'subtitle'   => 'Steel-toe safety boots, hi-vis jackets, conti suits & industrial PPE',
+				'cats'       => array( 'workwear' ),
+				'link_slug'  => 'workwear',
+				'link_text'  => 'Shop Workwear',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
+				'pill'       => '&#128293; WEEKEND READY',
+				'pill_class' => 'kb-flash-pill',
+				'title'      => 'Braai, Outdoor & Adventure',
+				'subtitle'   => 'Stainless braai toolkits, 45L cooler boxes, pop-up gazebos & camping gear',
+				'cats'       => array( 'home-outdoor' ),
+				'link_slug'  => 'home-outdoor',
+				'link_text'  => 'Shop Outdoor',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
+				'pill'       => '&#127918; GAMER PICKS',
+				'pill_class' => 'kb-pill-dark-orange',
+				'title'      => 'Level-Up Gaming & Audio',
+				'subtitle'   => 'RGB mechanical keyboards, surround headsets, party speakers & ANC earbuds',
+				'cats'       => array( 'gaming', 'audio-tv' ),
+				'link_slug'  => 'gaming',
+				'link_text'  => 'Shop Gaming & Audio',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
+				'pill'       => '&#128118; PARENT FAVOURITES',
+				'pill_class' => 'kb-beauty-pill',
+				'title'      => 'Little Legends: Baby Deals',
+				'subtitle'   => 'Travel strollers, video monitors, bottle sterilizers & nappy backpacks',
+				'cats'       => array( 'baby' ),
+				'link_slug'  => 'baby',
+				'link_text'  => 'Shop Baby',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
+				'pill'       => '&#8986; EVERYDAY MUST-HAVES',
+				'pill_class' => 'kb-diy-pill',
+				'title'      => 'Smart Tech & Everyday Gear',
+				'subtitle'   => 'AMOLED smartwatches, anti-theft laptop bags, fast chargers & car mounts',
+				'cats'       => array( 'accessories' ),
+				'link_slug'  => 'accessories',
+				'link_text'  => 'Shop Accessories',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
+				'pill'       => '&#128241; TECH DEALS',
+				'pill_class' => 'kb-pill-dark-orange',
+				'title'      => 'Electronics & Tech Favourites',
+				'subtitle'   => 'Power banks, wireless audio, gaming gear & everyday tech specials',
+				'cats'       => array( 'electronics' ),
+				'link_slug'  => 'electronics',
+				'link_text'  => 'Shop Electronics',
+				'bg_class'   => 'kb-section-white',
+			),
+		);
 
 		ob_start();
 		?>
@@ -242,21 +311,21 @@ class Khubuy_Shortcodes {
 							<strong>Up to 60% OFF</strong>
 							<span>Fresh markdowns every day</span>
 						</a>
-						<a href="<?php echo esc_url( self::cat_url( 'workwear', $shop_url ) ); ?>" class="kb-hero-promo-card">
-							<span class="kb-promo-tag">WORKWEAR &amp; PPE</span>
-							<strong>Tough Gear Built for SA</strong>
-							<span>Safety boots, hi-vis &amp; conti suits</span>
+						<a href="<?php echo esc_url( self::cat_url( 'load-shedding-power', $shop_url ) ); ?>" class="kb-hero-promo-card">
+							<span class="kb-promo-tag">LOAD-SHEDDING READY</span>
+							<strong>Backup Power &amp; Wi-Fi UPS</strong>
+							<span>Stay connected through outages</span>
 						</a>
-						<a href="<?php echo esc_url( self::cat_url( 'electronics', $shop_url ) ); ?>" class="kb-hero-promo-card">
-							<span class="kb-promo-tag">ELECTRONICS</span>
-							<strong>Tech &amp; Load-Shedding Ready</strong>
-							<span>Power banks, audio &amp; accessories</span>
+						<a href="<?php echo esc_url( self::cat_url( 'workwear', $shop_url ) ); ?>" class="kb-hero-promo-card">
+							<span class="kb-promo-tag">WORKWEAR &amp; DIY</span>
+							<strong>Tough Gear Built for SA</strong>
+							<span>Safety boots, hi-vis &amp; pro tools</span>
 						</a>
 					</div>
 				</div>
 			</section>
 
-			<!-- 2. TOP BRANDS (Right Above Shop by Category) -->
+			<!-- 2. TOP BRANDS & LOCAL FAVOURITES -->
 			<section class="kb-section kb-section-brands">
 				<div class="kb-container">
 					<div class="kb-section-head">
@@ -269,36 +338,6 @@ class Khubuy_Shortcodes {
 							?>
 							<a href="<?php echo esc_url( add_query_arg( array( 's' => $b, 'post_type' => 'product' ), home_url( '/' ) ) ); ?>" class="kb-brand-tile">
 								<?php echo esc_html( $b ); ?>
-							</a>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</section>
-
-			<!-- 3. FEATURED CATEGORIES (Core Launch Categories) -->
-			<section class="kb-section kb-section-white">
-				<div class="kb-container">
-					<div class="kb-section-head">
-						<div>
-							<h2 class="kb-section-title">Shop by Category</h2>
-							<p class="kb-section-sub">Six focused departments designed for fast, clutter-free shopping</p>
-						</div>
-						<a href="<?php echo esc_url( $shop_url ); ?>" class="kb-view-all">Browse All &rarr;</a>
-					</div>
-
-					<div class="kb-cat-grid">
-						<?php foreach ( $core_categories as $cat ) :
-							$term  = get_term_by( 'slug', $cat['slug'], 'product_cat' );
-							$url   = self::cat_url( $cat['slug'], $shop_url );
-							$count = ( $term && ! is_wp_error( $term ) ) ? (int) $term->count : 0;
-							?>
-							<a href="<?php echo esc_url( $url ); ?>" class="kb-cat-card">
-								<span class="kb-cat-icon"><?php echo $cat['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-								<strong class="kb-cat-name"><?php echo esc_html( $cat['name'] ); ?></strong>
-								<span class="kb-cat-sub"><?php echo esc_html( $cat['sub'] ); ?></span>
-								<?php if ( $count > 0 ) : ?>
-									<span class="kb-cat-count"><?php echo esc_html( (string) $count ); ?> items</span>
-								<?php endif; ?>
 							</a>
 						<?php endforeach; ?>
 					</div>
@@ -328,7 +367,7 @@ class Khubuy_Shortcodes {
 				</div>
 			</section>
 
-			<!-- 3B. WHAT'S HOT ON KHUBUY -->
+			<!-- 4. WHAT'S HOT ON KHUBUY -->
 			<?php if ( ! empty( $whats_hot ) ) : ?>
 				<section class="kb-section kb-section-hot">
 					<div class="kb-container">
@@ -350,105 +389,34 @@ class Khubuy_Shortcodes {
 				</section>
 			<?php endif; ?>
 
-			<!-- 4. WHAT'S HOT IN BEAUTY -->
-			<?php if ( ! empty( $beauty_list ) ) : ?>
-				<section class="kb-section kb-section-white">
+			<!-- 5+. CATCHY DEPARTMENT SHOWCASES -->
+			<?php foreach ( $department_showcases as $sec ) :
+				$items = self::get_products( array( 'category' => $sec['cats'], 'limit' => 4 ) );
+				if ( empty( $items ) ) {
+					continue;
+				}
+				?>
+				<section class="kb-section <?php echo esc_attr( $sec['bg_class'] ); ?>">
 					<div class="kb-container">
 						<div class="kb-section-head kb-deals-head">
 							<div class="kb-deals-title-wrap">
-								<span class="kb-beauty-pill">&#10024; BEAUTY PICKS</span>
+								<span class="<?php echo esc_attr( $sec['pill_class'] ); ?>"><?php echo $sec['pill']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								<div>
-									<h2 class="kb-section-title">What's Hot in Beauty</h2>
-									<p class="kb-section-sub">Trending skincare, haircare &amp; everyday beauty favourites in South Africa</p>
+									<h2 class="kb-section-title"><?php echo esc_html( $sec['title'] ); ?></h2>
+									<p class="kb-section-sub"><?php echo esc_html( $sec['subtitle'] ); ?></p>
 								</div>
 							</div>
-							<a href="<?php echo esc_url( self::cat_url( 'beauty', $shop_url ) ); ?>" class="kb-view-all">Shop Beauty &rarr;</a>
+							<a href="<?php echo esc_url( self::cat_url( $sec['link_slug'], $shop_url ) ); ?>" class="kb-view-all"><?php echo esc_html( $sec['link_text'] ); ?> &rarr;</a>
 						</div>
 
 						<div class="kb-product-grid">
-							<?php foreach ( $beauty_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
+							<?php foreach ( $items as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
 						</div>
 					</div>
 				</section>
-			<?php endif; ?>
+			<?php endforeach; ?>
 
-			<!-- 5. IN-DEMAND DIY TOOLS -->
-			<?php if ( ! empty( $diy_list ) ) : ?>
-				<section class="kb-section kb-section-tinted">
-					<div class="kb-container">
-						<div class="kb-section-head kb-deals-head">
-							<div class="kb-deals-title-wrap">
-								<span class="kb-diy-pill">&#128295; MOST DEMANDED</span>
-								<div>
-									<h2 class="kb-section-title">In-Demand DIY Tools</h2>
-									<p class="kb-section-sub">Cordless drills, toolkits, pressure washers &amp; workshop essentials</p>
-								</div>
-							</div>
-							<a href="<?php echo esc_url( self::cat_url( 'diy-tools', $shop_url ) ); ?>" class="kb-view-all">Shop DIY Tools &rarr;</a>
-						</div>
-
-						<div class="kb-product-grid">
-							<?php foreach ( $diy_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-			<!-- 6. WORKWEAR SPECIALS -->
-			<?php if ( ! empty( $workwear_list ) ) : ?>
-				<section class="kb-section kb-section-white">
-					<div class="kb-container">
-						<div class="kb-section-head">
-							<div>
-								<h2 class="kb-section-title">Workwear Specials</h2>
-								<p class="kb-section-sub">Heavy-duty safety boots, hi-vis jackets &amp; conti suits built for South African sites</p>
-							</div>
-							<a href="<?php echo esc_url( self::cat_url( 'workwear', $shop_url ) ); ?>" class="kb-view-all">Shop Workwear &rarr;</a>
-						</div>
-						<div class="kb-product-grid">
-							<?php foreach ( $workwear_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-			<!-- 7. BABY DEALS -->
-			<?php if ( ! empty( $baby_list ) ) : ?>
-				<section class="kb-section kb-section-tinted">
-					<div class="kb-container">
-						<div class="kb-section-head">
-							<div>
-								<h2 class="kb-section-title">Baby Deals</h2>
-								<p class="kb-section-sub">Safe strollers, feeding essentials &amp; everyday baby care</p>
-							</div>
-							<a href="<?php echo esc_url( self::cat_url( 'baby', $shop_url ) ); ?>" class="kb-view-all">Shop Baby &rarr;</a>
-						</div>
-						<div class="kb-product-grid">
-							<?php foreach ( $baby_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-			<!-- 8. ELECTRONICS -->
-			<?php if ( ! empty( $elec_list ) ) : ?>
-				<section class="kb-section kb-section-white">
-					<div class="kb-container">
-						<div class="kb-section-head">
-							<div>
-								<h2 class="kb-section-title">Electronics &amp; Tech</h2>
-								<p class="kb-section-sub">Smartphones, audio, backup power &amp; everyday tech deals</p>
-							</div>
-							<a href="<?php echo esc_url( self::cat_url( 'electronics', $shop_url ) ); ?>" class="kb-view-all">Shop Electronics &rarr;</a>
-						</div>
-						<div class="kb-product-grid">
-							<?php foreach ( $elec_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-			<!-- 9. WHY SHOP KHUBUY (Trust Section) -->
+			<!-- WHY SHOP KHUBUY (Trust Section) -->
 			<section class="kb-section kb-trust-section">
 				<div class="kb-container">
 					<div class="kb-trust-header">
