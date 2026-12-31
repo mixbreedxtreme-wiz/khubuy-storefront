@@ -8,6 +8,7 @@ class Khubuy_Shortcodes {
 	public static function init() {
 		add_shortcode( 'khubuy_homepage', array( __CLASS__, 'render_homepage' ) );
 		add_shortcode( 'khubuy_deals', array( __CLASS__, 'render_deals_page' ) );
+		add_shortcode( 'khubuy_whats_hot', array( __CLASS__, 'render_whats_hot_section' ) );
 		add_shortcode( 'khubuy_wishlist', array( __CLASS__, 'render_wishlist_page' ) );
 	}
 
@@ -185,6 +186,24 @@ class Khubuy_Shortcodes {
 			? self::get_products( array( 'include' => array_slice( $on_sale_ids, 0, 8 ), 'limit' => 4 ) )
 			: self::get_products( array( 'limit' => 4, 'orderby' => 'date', 'order' => 'DESC' ) );
 
+		$flash_ids = array();
+		foreach ( $flash_deals as $fp ) {
+			$flash_ids[] = $fp->get_id();
+		}
+
+		// What's Hot on Khubuy: popular/trending picks (avoid repeating the exact Flash Deals row when possible).
+		$whats_hot = self::get_products(
+			array(
+				'limit'   => 4,
+				'orderby' => 'popularity',
+				'order'   => 'DESC',
+				'exclude' => $flash_ids,
+			)
+		);
+		if ( count( $whats_hot ) < 4 ) {
+			$whats_hot = self::get_products( array( 'limit' => 4, 'orderby' => 'popularity', 'order' => 'DESC' ) );
+		}
+
 		$featured      = self::get_products( array( 'featured' => true, 'limit' => 8 ) );
 		if ( empty( $featured ) ) {
 			$featured = self::get_products( array( 'limit' => 8, 'orderby' => 'date', 'order' => 'DESC' ) );
@@ -293,8 +312,30 @@ class Khubuy_Shortcodes {
 				</div>
 			</section>
 
+			<!-- 3B. WHAT'S HOT ON KHUBUY -->
+			<?php if ( ! empty( $whats_hot ) ) : ?>
+				<section class="kb-section kb-section-hot">
+					<div class="kb-container">
+						<div class="kb-section-head kb-deals-head">
+							<div class="kb-deals-title-wrap">
+								<span class="kb-hot-pill">&#128293; TRENDING NOW</span>
+								<div>
+									<h2 class="kb-section-title">What's Hot on Khubuy</h2>
+									<p class="kb-section-sub">South Africa's most-wanted picks shoppers are adding to cart right now</p>
+								</div>
+							</div>
+							<a href="<?php echo esc_url( add_query_arg( 'orderby', 'popularity', $shop_url ) ); ?>" class="kb-view-all">View All Hot Picks &rarr;</a>
+						</div>
+
+						<div class="kb-product-grid">
+							<?php foreach ( $whats_hot as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
+						</div>
+					</div>
+				</section>
+			<?php endif; ?>
+
 			<!-- 4. FEATURED PRODUCTS -->
-			<section class="kb-section kb-section-white">
+			<section class="kb-section kb-section-tinted">
 				<div class="kb-container">
 					<div class="kb-section-head">
 						<div>
@@ -468,6 +509,33 @@ class Khubuy_Shortcodes {
 				</div>
 			</div>
 		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Standalone What's Hot on Khubuy shortcode ([khubuy_whats_hot]).
+	 */
+	public static function render_whats_hot_section() {
+		$shop_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+		$whats_hot = self::get_products( array( 'limit' => 8, 'orderby' => 'popularity', 'order' => 'DESC' ) );
+
+		ob_start();
+		?>
+		<section class="kb-section kb-section-hot">
+			<div class="kb-container">
+				<div class="kb-section-head kb-deals-head">
+					<div class="kb-deals-title-wrap">
+						<span class="kb-hot-pill">&#128293; TRENDING NOW</span>
+						<h2 class="kb-section-title">What's Hot on Khubuy</h2>
+					</div>
+					<a href="<?php echo esc_url( add_query_arg( 'orderby', 'popularity', $shop_url ) ); ?>" class="kb-view-all">Shop All &rarr;</a>
+				</div>
+				<div class="kb-product-grid">
+					<?php foreach ( $whats_hot as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
+				</div>
+			</div>
+		</section>
 		<?php
 		return ob_get_clean();
 	}
