@@ -128,6 +128,23 @@ body.khubuy-ui-active.page-template-default .kb-home-wrapper {
   color: var(--kb-orange);
 }
 
+.kb-top-divider {
+  color: #4B5563;
+}
+
+.kb-top-auth-link {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.kb-top-auth-accent {
+  color: #FDBA74 !important;
+}
+
+.kb-top-auth-accent:hover {
+  color: var(--kb-orange) !important;
+}
+
 .kb-header {
   position: sticky;
   top: 0;
@@ -341,8 +358,67 @@ body.khubuy-ui-active.page-template-default .kb-home-wrapper {
 .kb-header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
+}
+
+.kb-auth-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kb-btn-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kb-orange);
+  color: var(--kb-white) !important;
+  text-decoration: none !important;
+  font-family: var(--kb-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: var(--kb-radius-sm);
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.kb-btn-register:hover {
+  background: var(--kb-charcoal);
+  color: var(--kb-white) !important;
+}
+
+/* Clean Khubuy Login & Register Cards on /my-account/ */
+body.khubuy-brand .woocommerce #customer_login {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 980px;
+  margin: 24px auto;
+}
+
+body.khubuy-brand .woocommerce #customer_login .u-column1,
+body.khubuy-brand .woocommerce #customer_login .u-column2 {
+  width: 100% !important;
+  float: none !important;
+  background: var(--kb-white);
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-radius);
+  padding: 28px;
+  box-shadow: var(--kb-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
+  border-color: var(--kb-orange) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16), var(--kb-shadow) !important;
+}
+
+@media (max-width: 768px) {
+  body.khubuy-brand .woocommerce #customer_login {
+    grid-template-columns: 1fr;
+  }
 }
 
 .kb-action-link {
@@ -1809,6 +1885,10 @@ body.khubuy-brand .woocommerce button.button:hover {
   .kb-search-btn-label,
   .kb-action-link > span:last-child {
     display: none;
+  }
+  .kb-btn-register {
+    padding: 7px 10px;
+    font-size: 12px;
   }
   .kb-header-actions {
     margin-left: auto;
