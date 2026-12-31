@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.2.0
+ * Version:     1.3.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,11 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.2.0' );
+define( 'KHUBUY_SF_VERSION', '1.3.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
 require_once KHUBUY_SF_PATH . 'includes/class-khubuy-shortcodes.php';
+require_once KHUBUY_SF_PATH . 'includes/class-khubuy-updater.php';
 
 class Khubuy_Storefront {
 
@@ -77,8 +78,9 @@ class Khubuy_Storefront {
 		add_action( 'wp_ajax_khubuy_newsletter_subscribe', array( __CLASS__, 'ajax_newsletter_subscribe' ) );
 		add_action( 'wp_ajax_nopriv_khubuy_newsletter_subscribe', array( __CLASS__, 'ajax_newsletter_subscribe' ) );
 
-		// Shortcodes.
+		// Shortcodes & 1-click native GitHub Release updater.
 		Khubuy_Shortcodes::init();
+		Khubuy_Updater::init( __FILE__ );
 
 		// Admin settings page.
 		add_action( 'admin_menu', array( __CLASS__, 'register_settings_page' ) );
