@@ -204,11 +204,8 @@ class Khubuy_Shortcodes {
 			$whats_hot = self::get_products( array( 'limit' => 4, 'orderby' => 'popularity', 'order' => 'DESC' ) );
 		}
 
-		$featured      = self::get_products( array( 'featured' => true, 'limit' => 8 ) );
-		if ( empty( $featured ) ) {
-			$featured = self::get_products( array( 'limit' => 8, 'orderby' => 'date', 'order' => 'DESC' ) );
-		}
-
+		$beauty_list   = self::get_products( array( 'category' => array( 'beauty' ), 'limit' => 4 ) );
+		$diy_list      = self::get_products( array( 'category' => array( 'diy-tools' ), 'limit' => 4 ) );
 		$workwear_list = self::get_products( array( 'category' => array( 'workwear' ), 'limit' => 4 ) );
 		$baby_list     = self::get_products( array( 'category' => array( 'baby' ), 'limit' => 4 ) );
 		$elec_list     = self::get_products( array( 'category' => array( 'electronics' ), 'limit' => 4 ) );
@@ -259,7 +256,26 @@ class Khubuy_Shortcodes {
 				</div>
 			</section>
 
-			<!-- 2. FEATURED CATEGORIES (6 Core Launch Categories) -->
+			<!-- 2. TOP BRANDS (Right Above Shop by Category) -->
+			<section class="kb-section kb-section-brands">
+				<div class="kb-container">
+					<div class="kb-section-head">
+						<h2 class="kb-section-title">Top Brands &amp; Local Favourites</h2>
+					</div>
+					<div class="kb-brands-grid">
+						<?php
+						$brands = array( 'Khubuy Essentials', 'ProSafe SA', 'Samsung', 'JBL', 'Hisense', 'Snuggletime', 'Makita', 'Jonsson Workwear' );
+						foreach ( $brands as $b ) :
+							?>
+							<a href="<?php echo esc_url( add_query_arg( array( 's' => $b, 'post_type' => 'product' ), home_url( '/' ) ) ); ?>" class="kb-brand-tile">
+								<?php echo esc_html( $b ); ?>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3. FEATURED CATEGORIES (Core Launch Categories) -->
 			<section class="kb-section kb-section-white">
 				<div class="kb-container">
 					<div class="kb-section-head">
@@ -334,43 +350,49 @@ class Khubuy_Shortcodes {
 				</section>
 			<?php endif; ?>
 
-			<!-- 4. FEATURED PRODUCTS -->
-			<section class="kb-section kb-section-tinted">
-				<div class="kb-container">
-					<div class="kb-section-head">
-						<div>
-							<h2 class="kb-section-title">Featured Products</h2>
-							<p class="kb-section-sub">Top picks and everyday bestsellers in stock now</p>
+			<!-- 4. WHAT'S HOT IN BEAUTY -->
+			<?php if ( ! empty( $beauty_list ) ) : ?>
+				<section class="kb-section kb-section-white">
+					<div class="kb-container">
+						<div class="kb-section-head kb-deals-head">
+							<div class="kb-deals-title-wrap">
+								<span class="kb-beauty-pill">&#10024; BEAUTY PICKS</span>
+								<div>
+									<h2 class="kb-section-title">What's Hot in Beauty</h2>
+									<p class="kb-section-sub">Trending skincare, haircare &amp; everyday beauty favourites in South Africa</p>
+								</div>
+							</div>
+							<a href="<?php echo esc_url( self::cat_url( 'beauty', $shop_url ) ); ?>" class="kb-view-all">Shop Beauty &rarr;</a>
 						</div>
-						<a href="<?php echo esc_url( $shop_url ); ?>" class="kb-view-all">Shop All &rarr;</a>
-					</div>
 
-					<?php if ( ! empty( $featured ) ) : ?>
 						<div class="kb-product-grid">
-							<?php foreach ( $featured as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
+							<?php foreach ( $beauty_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
 						</div>
-					<?php endif; ?>
-				</div>
-			</section>
+					</div>
+				</section>
+			<?php endif; ?>
 
-			<!-- 5. TOP BRANDS -->
-			<section class="kb-section kb-section-brands">
-				<div class="kb-container">
-					<div class="kb-section-head">
-						<h2 class="kb-section-title">Top Brands &amp; Local Favourites</h2>
+			<!-- 5. IN-DEMAND DIY TOOLS -->
+			<?php if ( ! empty( $diy_list ) ) : ?>
+				<section class="kb-section kb-section-tinted">
+					<div class="kb-container">
+						<div class="kb-section-head kb-deals-head">
+							<div class="kb-deals-title-wrap">
+								<span class="kb-diy-pill">&#128295; MOST DEMANDED</span>
+								<div>
+									<h2 class="kb-section-title">In-Demand DIY Tools</h2>
+									<p class="kb-section-sub">Cordless drills, toolkits, pressure washers &amp; workshop essentials</p>
+								</div>
+							</div>
+							<a href="<?php echo esc_url( self::cat_url( 'diy-tools', $shop_url ) ); ?>" class="kb-view-all">Shop DIY Tools &rarr;</a>
+						</div>
+
+						<div class="kb-product-grid">
+							<?php foreach ( $diy_list as $p ) { echo self::render_product_card( $p ); } // phpcs:ignore ?>
+						</div>
 					</div>
-					<div class="kb-brands-grid">
-						<?php
-						$brands = array( 'Khubuy Essentials', 'ProSafe SA', 'Samsung', 'JBL', 'Hisense', 'Snuggletime', 'Makita', 'Jonsson Workwear' );
-						foreach ( $brands as $b ) :
-							?>
-							<a href="<?php echo esc_url( add_query_arg( array( 's' => $b, 'post_type' => 'product' ), home_url( '/' ) ) ); ?>" class="kb-brand-tile">
-								<?php echo esc_html( $b ); ?>
-							</a>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</section>
+				</section>
+			<?php endif; ?>
 
 			<!-- 6. WORKWEAR SPECIALS -->
 			<?php if ( ! empty( $workwear_list ) ) : ?>
