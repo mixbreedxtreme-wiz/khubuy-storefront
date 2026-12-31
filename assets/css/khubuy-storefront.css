@@ -999,6 +999,33 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   border: 1px solid rgba(249, 115, 22, 0.4);
 }
 
+.kb-beauty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--kb-orange-soft);
+  color: var(--kb-orange-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #FED7AA;
+}
+
+.kb-diy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--kb-charcoal);
+  color: var(--kb-white);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
 .kb-countdown {
   display: inline-flex;
   align-items: center;
