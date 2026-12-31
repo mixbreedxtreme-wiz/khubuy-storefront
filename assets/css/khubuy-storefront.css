@@ -1026,6 +1026,20 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   border-radius: 999px;
 }
 
+.kb-pill-dark-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+  color: #FDBA74;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 115, 22, 0.5);
+}
+
 .kb-countdown {
   display: inline-flex;
   align-items: center;
