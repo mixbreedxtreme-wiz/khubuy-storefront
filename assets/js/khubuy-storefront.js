@@ -266,5 +266,22 @@
     syncWishlistUI();
     loadWishlistPage();
     startCountdown();
+
+    // Highlight & focus Login or Register box when arriving from header buttons
+    var params = new URLSearchParams(window.location.search);
+    var authMode = params.get('kb_auth');
+    if (authMode === 'register' || window.location.hash === '#kb-register') {
+      var $regCol = $('#customer_login .u-column2');
+      if ($regCol.length) {
+        $regCol.addClass('kb-auth-highlight');
+        $regCol.find('input[type="email"], input[type="text"]').first().trigger('focus');
+      }
+    } else if (authMode === 'login') {
+      var $logCol = $('#customer_login .u-column1');
+      if ($logCol.length) {
+        $logCol.addClass('kb-auth-highlight');
+        $logCol.find('input[type="text"], input[type="email"]').first().trigger('focus');
+      }
+    }
   });
 })(jQuery);
