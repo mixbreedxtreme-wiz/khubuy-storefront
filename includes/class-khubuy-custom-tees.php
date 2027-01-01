@@ -13,9 +13,13 @@ class Khubuy_Custom_Tees {
 	public static function init() {
 		add_shortcode( 'khubuy_custom_tee_form', array( __CLASS__, 'render_custom_tee_form' ) );
 		add_shortcode( 'khubuy_print_ready_shop', array( __CLASS__, 'render_print_ready_shop' ) );
+		add_shortcode( 'khubuy_contact_form', array( __CLASS__, 'render_contact_form' ) );
 
 		add_action( 'wp_ajax_khubuy_submit_custom_tee', array( __CLASS__, 'ajax_submit_custom_tee' ) );
 		add_action( 'wp_ajax_nopriv_khubuy_submit_custom_tee', array( __CLASS__, 'ajax_submit_custom_tee' ) );
+
+		add_action( 'wp_ajax_khubuy_submit_contact', array( __CLASS__, 'ajax_submit_contact' ) );
+		add_action( 'wp_ajax_nopriv_khubuy_submit_contact', array( __CLASS__, 'ajax_submit_contact' ) );
 	}
 
 	/**
@@ -623,6 +627,78 @@ class Khubuy_Custom_Tees {
 			array(
 				'ref'     => $ref_id,
 				'message' => "Awesome! Your custom tee request ($ref_id) has been received. We'll WhatsApp/email your print proof & Payfast checkout link shortly!",
+			)
+		);
+	}
+
+	/**
+	 * Render [khubuy_contact_form] on /contact/.
+	 */
+	public static function render_contact_form() {
+		ob_start();
+		?>
+		<form class="kb-contact-form" id="kb-contact-form">
+			<div class="kb-form-grid-2">
+				<label class="kb-field">
+					<span>Your Name *</span>
+					<input type="text" name="name" required placeholder="Full name" />
+				</label>
+				<label class="kb-field">
+					<span>WhatsApp / Phone *</span>
+					<input type="tel" name="phone" required placeholder="e.g. 084 283 9292" />
+				</label>
+			</div>
+			<div class="kb-form-grid-2">
+				<label class="kb-field">
+					<span>Email Address *</span>
+					<input type="email" name="email" required placeholder="you@example.co.za" />
+				</label>
+				<label class="kb-field">
+					<span>Topic</span>
+					<select name="topic">
+						<option value="Order / Delivery Enquiry">Order / Delivery Enquiry</option>
+						<option value="Valentine's / Custom Tee Print">Valentine's / Custom Tee Print</option>
+						<option value="Bulk Blank T-Shirt Quote">Bulk Blank T-Shirt Quote</option>
+						<option value="Return / Exchange Request">Return / Exchange Request</option>
+						<option value="Supplier / Reseller Partnership">Supplier / Reseller Partnership</option>
+					</select>
+				</label>
+			</div>
+			<label class="kb-field">
+				<span>Message *</span>
+				<textarea name="message" rows="4" required placeholder="Tell us your order number, sizing question, or how we can help..."></textarea>
+			</label>
+			<button type="submit" class="kb-btn-primary" id="kb-contact-submit">Send Message &rarr;</button>
+			<div class="kb-pod-feedback" id="kb-contact-feedback" aria-live="polite"></div>
+		</form>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * AJAX handler for [khubuy_contact_form].
+	 */
+	public static function ajax_submit_contact() {
+		check_ajax_referer( 'khubuy_sf_nonce', 'nonce' );
+
+		$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		$phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		$topic = isset( $_POST['topic'] ) ? sanitize_text_field( wp_unslash( $_POST['topic'] ) ) : 'General Enquiry';
+		$msg   = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+
+		if ( empty( $name ) || ! is_email( $email ) || empty( $msg ) ) {
+			wp_send_json_error( array( 'message' => 'Please enter your name, valid email, and message.' ) );
+		}
+
+		$admin_email = get_option( 'admin_email' );
+		$subject     = "Khubuy Contact ($topic) — $name";
+		$body        = "New message from khubuy.co.za/contact/\n\nName: $name\nWhatsApp/Phone: $phone\nEmail: $email\nTopic: $topic\n\nMessage:\n$msg\n";
+		wp_mail( $admin_email, $subject, $body, array( 'Reply-To: ' . $name . ' <' . $email . '>' ) );
+
+		wp_send_json_success(
+			array(
+				'message' => 'Thank you! Your message has been sent to the Khubuy team. For urgent help, WhatsApp us anytime on 084 283 9292.',
 			)
 		);
 	}
