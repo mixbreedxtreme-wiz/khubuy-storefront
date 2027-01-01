@@ -677,12 +677,12 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
 }
 
 /* ==========================================================================
-   Hero Banner (Orange Gradient)
+   Hero Banner (Valentine's 14 Feb Print-On-Demand Campaign + Khubuy Brand)
    ========================================================================== */
 .kb-hero {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 58%, #C2410C 100%);
+  background: linear-gradient(135deg, #111827 0%, #1F2937 44%, #991B1B 82%, #EA580C 100%);
   color: var(--kb-white);
-  padding: 48px 0;
+  padding: 46px 0;
   position: relative;
   overflow: hidden;
 }
@@ -692,46 +692,50 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   position: absolute;
   right: -120px;
   top: -120px;
-  width: 420px;
-  height: 420px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, rgba(249, 115, 22, 0) 70%);
   pointer-events: none;
 }
 
 .kb-hero-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.9fr;
-  gap: 32px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
   align-items: center;
   position: relative;
   z-index: 2;
 }
 
 .kb-hero-eyebrow {
-  display: inline-block;
-  background: rgba(17, 24, 39, 0.28);
-  color: var(--kb-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(220, 38, 38, 0.28);
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  color: #FEE2E2;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 14px;
+  text-transform: uppercase;
 }
 
 .kb-hero-title {
   color: var(--kb-white) !important;
-  font-size: clamp(30px, 4.2vw, 48px);
+  font-size: clamp(30px, 4vw, 48px);
   line-height: 1.08;
   font-weight: 800;
   margin: 0 0 14px 0;
 }
 
 .kb-hero-subtitle {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 16.5px;
-  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  line-height: 1.6;
   margin: 0 0 24px 0;
   max-width: 560px;
 }
@@ -747,7 +751,7 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--kb-charcoal);
+  background: var(--kb-orange);
   color: var(--kb-white) !important;
   text-decoration: none !important;
   font-family: var(--kb-font-head);
@@ -755,11 +759,12 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   font-size: 15px;
   padding: 13px 26px;
   border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .kb-btn-hero-primary:hover {
-  background: var(--kb-charcoal-deep);
+  background: #DC2626;
   transform: translateY(-1px);
 }
 
@@ -789,7 +794,64 @@ body.khubuy-brand .woocommerce #customer_login .kb-auth-highlight {
   gap: 16px;
   font-size: 13.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.kb-hero-visual-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+  background: #111827;
+  aspect-ratio: 4 / 3;
+}
+
+.kb-hero-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kb-hero-visual-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(17, 24, 39, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #FFFFFF;
+}
+
+.kb-hero-visual-caption strong {
+  font-family: var(--kb-font-head);
+  font-size: 13.5px;
+  color: #FFFFFF;
+  display: block;
+}
+
+.kb-hero-visual-caption span {
+  font-size: 12px;
+  color: #FCA5A5;
+  font-weight: 600;
+}
+
+.kb-hero-visual-badge {
+  background: #DC2626;
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .kb-hero-cards {
