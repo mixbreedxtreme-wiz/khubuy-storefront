@@ -268,6 +268,10 @@
     startCountdown();
     initCustomTeeStudio();
     initPrintReadyTabs();
+    initHeroSlider();
+    initValentineAutoCarousel();
+    initWhatsAppPopup();
+    initContactForm();
 
     // Highlight & focus Login or Register box when arriving from header buttons
     var params = new URLSearchParams(window.location.search);
@@ -423,6 +427,169 @@
         complete: function () {
           $btn.prop('disabled', false).html('&#10084;&#65039; Submit Custom Tee Design &amp; Get Instant Confirmation');
         }
+      });
+    });
+  }
+
+  /* ========================================================================
+     8. Homepage 3-Banner Hero Slider (Left/Right Arrows + Dots + Auto)
+     ======================================================================== */
+  function initHeroSlider() {
+    var $slider = $('#kb-hero-slider');
+    if (!$slider.length) return;
+    var $slides = $slider.find('.kb-hero-slide');
+    var $dots = $slider.find('.kb-hero-dot');
+    if ($slides.length < 2) return;
+
+    var current = 0;
+    var timer = null;
+
+    function goTo(idx) {
+      current = (idx + $slides.length) % $slides.length;
+      $slides.removeClass('is-active').eq(current).addClass('is-active');
+      $dots.removeClass('is-active').eq(current).addClass('is-active');
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(function () {
+        goTo(current + 1);
+      }, 7000);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    $('#kb-hero-next').on('click', function () {
+      goTo(current + 1);
+      startAuto();
+    });
+    $('#kb-hero-prev').on('click', function () {
+      goTo(current - 1);
+      startAuto();
+    });
+    $dots.on('click', function () {
+      goTo(parseInt($(this).data('slide'), 10) || 0);
+      startAuto();
+    });
+
+    $slider.on('mouseenter', stopAuto).on('mouseleave', startAuto);
+    startAuto();
+  }
+
+  /* ========================================================================
+     9. Auto-Sliding Couples & Valentine's T-Shirts Carousel
+     ======================================================================== */
+  function initValentineAutoCarousel() {
+    var viewport = document.getElementById('kb-val-viewport');
+    if (!viewport) return;
+
+    var step = 285;
+    var paused = false;
+
+    function slideBy(delta) {
+      var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      if (maxScroll <= 10) return;
+      if (delta > 0 && viewport.scrollLeft >= maxScroll - 12) {
+        viewport.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (delta < 0 && viewport.scrollLeft <= 12) {
+        viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        viewport.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+    }
+
+    $('#kb-val-next').on('click', function () { slideBy(step); });
+    $('#kb-val-prev').on('click', function () { slideBy(-step); });
+
+    $(viewport)
+      .on('mouseenter touchstart', function () { paused = true; })
+      .on('mouseleave touchend', function () { paused = false; });
+
+    setInterval(function () {
+      if (!paused) slideBy(step);
+    }, 3600);
+  }
+
+  /* ========================================================================
+     10. Floating WhatsApp Chat Widget + 15-Second Auto Popup (084 283 9292)
+     ======================================================================== */
+  function initWhatsAppPopup() {
+    var $popup = $('#kb-wa-popup');
+    var $fab = $('#kb-wa-fab');
+    if (!$popup.length || !$fab.length) return;
+
+    var waNum = (typeof KhubuyConfig !== 'undefined' && KhubuyConfig.waNumber) ? KhubuyConfig.waNumber : '27842839292';
+    var delaySec = (typeof KhubuyConfig !== 'undefined' && KhubuyConfig.waDelaySec >= 0) ? Number(KhubuyConfig.waDelaySec) : 15;
+
+    function openWaUrl(msg) {
+      var text = encodeURIComponent(msg || 'Hi Khubuy! I would like to chat from your website.');
+      window.open('https://wa.me/' + waNum + '?text=' + text, '_blank', 'noopener');
+    }
+
+    $fab.on('click', function () {
+      var isOpen = $popup.toggleClass('is-open').hasClass('is-open');
+      $popup.attr('aria-hidden', isOpen ? 'false' : 'true');
+    });
+
+    $('#kb-wa-close').on('click', function () {
+      $popup.removeClass('is-open').attr('aria-hidden', 'true');
+      try { sessionStorage.setItem('kb_wa_dismissed', '1'); } catch (e) {}
+    });
+
+    $popup.on('click', '.kb-wa-chip', function () {
+      openWaUrl($(this).data('msg'));
+    });
+
+    $('#kb-wa-form').on('submit', function (e) {
+      e.preventDefault();
+      var val = $.trim($('#kb-wa-input').val());
+      openWaUrl(val || 'Hi Khubuy! I need help from your website.');
+    });
+
+    // Auto-open popup after 15 seconds (once per browser session)
+    var alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem('kb_wa_dismissed') === '1'; } catch (e) {}
+    if (!alreadyShown && delaySec > 0) {
+      setTimeout(function () {
+        if (!$popup.hasClass('is-open')) {
+          $popup.addClass('is-open').attr('aria-hidden', 'false');
+          try { sessionStorage.setItem('kb_wa_dismissed', '1'); } catch (e) {}
+        }
+      }, delaySec * 1000);
+    }
+  }
+
+  /* ========================================================================
+     11. Contact Page AJAX Form ([khubuy_contact_form])
+     ======================================================================== */
+  function initContactForm() {
+    var $cForm = $('#kb-contact-form');
+    if (!$cForm.length) return;
+    $cForm.on('submit', function (e) {
+      e.preventDefault();
+      var $btn = $('#kb-contact-submit');
+      var $fb = $('#kb-contact-feedback');
+      $btn.prop('disabled', true).text('Sending...');
+      $fb.removeClass('is-success is-error').text('');
+
+      var data = $cForm.serializeArray();
+      data.push({ name: 'action', value: 'khubuy_submit_contact' });
+      data.push({ name: 'nonce', value: KhubuyConfig.nonce });
+
+      $.post(KhubuyConfig.ajaxUrl, data, function (res) {
+        if (res && res.success) {
+          $fb.addClass('is-success').text(res.data.message);
+          $cForm[0].reset();
+        } else {
+          $fb.addClass('is-error').text((res && res.data && res.data.message) || 'Could not send message. Please WhatsApp 084 283 9292.');
+        }
+      }).always(function () {
+        $btn.prop('disabled', false).html('Send Message &rarr;');
       });
     });
   }
