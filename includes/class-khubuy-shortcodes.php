@@ -24,10 +24,16 @@ class Khubuy_Shortcodes {
 		$permalink  = get_permalink( $id );
 		$img_id     = $product->get_image_id();
 		$img_url    = $img_id ? wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' );
-		$on_sale    = $product->is_on_sale();
-		$reg_price  = (float) $product->get_regular_price();
-		$sale_price = (float) $product->get_sale_price();
-		$cur_price  = (float) $product->get_price();
+		$on_sale = $product->is_on_sale();
+		if ( $product->is_type( 'variable' ) ) {
+			$reg_price  = (float) $product->get_variation_regular_price( 'min', true );
+			$sale_price = (float) $product->get_variation_sale_price( 'min', true );
+			$cur_price  = (float) $product->get_variation_price( 'min', true );
+		} else {
+			$reg_price  = (float) $product->get_regular_price();
+			$sale_price = (float) $product->get_sale_price();
+			$cur_price  = (float) $product->get_price();
+		}
 		$discount   = ( $on_sale && $reg_price > 0 && $sale_price > 0 && $reg_price > $sale_price )
 			? (int) round( ( ( $reg_price - $sale_price ) / $reg_price ) * 100 )
 			: 0;
@@ -105,6 +111,8 @@ class Khubuy_Shortcodes {
 							class="kb-btn-cart add_to_cart_button ajax_add_to_cart">
 							Add to Cart
 						</a>
+					<?php elseif ( $product->is_type( 'variable' ) ) : ?>
+						<a href="<?php echo esc_url( $permalink ); ?>" class="kb-btn-cart">Select Options</a>
 					<?php else : ?>
 						<a href="<?php echo esc_url( $permalink ); ?>" class="kb-btn-cart">View Product</a>
 					<?php endif; ?>
@@ -168,6 +176,16 @@ class Khubuy_Shortcodes {
 		// Catchy, unique Khubuy department showcases (replacing the generic category icon grid).
 		$department_showcases = array(
 			array(
+				'pill'       => '&#128085; READY FOR PRINT',
+				'pill_class' => 'kb-flash-pill',
+				'title'      => 'T-Shirts Ready for Print',
+				'subtitle'   => 'Blank 160g, 180g, 220g cotton &amp; dry-fit tees in XS–5XL &amp; multiple colours — ideal for branding, DTF &amp; screen print',
+				'cats'       => array( 't-shirts-ready-for-print' ),
+				'link_slug'  => 't-shirts-ready-for-print',
+				'link_text'  => 'Shop Blank T-Shirts',
+				'bg_class'   => 'kb-section-white',
+			),
+			array(
 				'pill'       => '&#9889; POWER READY',
 				'pill_class' => 'kb-pill-dark-orange',
 				'title'      => 'Load-Shedding & Backup Power',
@@ -175,7 +193,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'load-shedding-power' ),
 				'link_slug'  => 'load-shedding-power',
 				'link_text'  => 'Shop Backup Power',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 			array(
 				'pill'       => '&#10024; BEAUTY PICKS',
@@ -185,7 +203,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'beauty' ),
 				'link_slug'  => 'beauty',
 				'link_text'  => 'Shop Beauty',
-				'bg_class'   => 'kb-section-tinted',
+				'bg_class'   => 'kb-section-white',
 			),
 			array(
 				'pill'       => '&#128295; MOST DEMANDED',
@@ -195,7 +213,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'diy-tools' ),
 				'link_slug'  => 'diy-tools',
 				'link_text'  => 'Shop DIY Tools',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 			array(
 				'pill'       => '&#127859; KITCHEN HEROES',
@@ -205,7 +223,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'kitchen-appliances' ),
 				'link_slug'  => 'kitchen-appliances',
 				'link_text'  => 'Shop Kitchen',
-				'bg_class'   => 'kb-section-tinted',
+				'bg_class'   => 'kb-section-white',
 			),
 			array(
 				'pill'       => '&#128095; NEW SEASON',
@@ -215,7 +233,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'fashion' ),
 				'link_slug'  => 'fashion',
 				'link_text'  => 'Shop Fashion',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 			array(
 				'pill'       => '&#129466; SITE READY',
@@ -225,7 +243,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'workwear' ),
 				'link_slug'  => 'workwear',
 				'link_text'  => 'Shop Workwear',
-				'bg_class'   => 'kb-section-tinted',
+				'bg_class'   => 'kb-section-white',
 			),
 			array(
 				'pill'       => '&#128293; WEEKEND READY',
@@ -235,7 +253,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'home-outdoor' ),
 				'link_slug'  => 'home-outdoor',
 				'link_text'  => 'Shop Outdoor',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 			array(
 				'pill'       => '&#127918; GAMER PICKS',
@@ -245,7 +263,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'gaming', 'audio-tv' ),
 				'link_slug'  => 'gaming',
 				'link_text'  => 'Shop Gaming & Audio',
-				'bg_class'   => 'kb-section-tinted',
+				'bg_class'   => 'kb-section-white',
 			),
 			array(
 				'pill'       => '&#128118; PARENT FAVOURITES',
@@ -255,7 +273,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'baby' ),
 				'link_slug'  => 'baby',
 				'link_text'  => 'Shop Baby',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 			array(
 				'pill'       => '&#8986; EVERYDAY MUST-HAVES',
@@ -265,7 +283,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'accessories' ),
 				'link_slug'  => 'accessories',
 				'link_text'  => 'Shop Accessories',
-				'bg_class'   => 'kb-section-tinted',
+				'bg_class'   => 'kb-section-white',
 			),
 			array(
 				'pill'       => '&#128241; TECH DEALS',
@@ -275,7 +293,7 @@ class Khubuy_Shortcodes {
 				'cats'       => array( 'electronics' ),
 				'link_slug'  => 'electronics',
 				'link_text'  => 'Shop Electronics',
-				'bg_class'   => 'kb-section-white',
+				'bg_class'   => 'kb-section-tinted',
 			),
 		);
 
