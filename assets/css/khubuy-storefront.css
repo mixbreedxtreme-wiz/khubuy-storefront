@@ -2041,3 +2041,510 @@ body.khubuy-brand .woocommerce button.button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Design Your Custom Tee Studio & Dedicated Print-Ready Tees Page (v1.9.0)
+   ========================================================================== */
+.kb-dept-val {
+  background: #FEF2F2;
+  color: #B91C1C !important;
+}
+
+.kb-dept-val:hover {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+
+.kb-pod-hero,
+.kb-pr-hero {
+  background: linear-gradient(135deg, #111827 0%, #1F2937 45%, #991B1B 84%, #EA580C 100%);
+  color: #FFFFFF;
+  padding: 46px 0;
+}
+
+.kb-pod-hero h1,
+.kb-pr-hero h1 {
+  color: #FFFFFF !important;
+  font-size: clamp(28px, 3.6vw, 42px);
+  margin: 0 0 10px;
+}
+
+.kb-pod-hero p,
+.kb-pr-hero p {
+  color: #E5E7EB;
+  font-size: 16px;
+  max-width: 720px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.kb-pod-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 28px;
+  padding-top: 34px;
+  padding-bottom: 56px;
+  align-items: start;
+}
+
+.kb-pod-stage {
+  position: sticky;
+  top: 120px;
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--kb-shadow);
+}
+
+.kb-pod-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.kb-tee-canvas {
+  position: relative;
+  background: radial-gradient(circle at center, #F3F4F6 0%, #E5E7EB 100%);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kb-tee-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.kb-tee-print-zone {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  max-width: 148px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  gap: 6px;
+}
+
+.kb-tee-print-zone img {
+  max-width: 100%;
+  max-height: 115px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.kb-tee-text-preview {
+  font-family: var(--kb-font-head);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  word-break: break-word;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.kb-pod-swatches-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--kb-border);
+}
+
+.kb-pod-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--kb-muted);
+  margin-bottom: 10px;
+}
+
+.kb-pod-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kb-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kb-swatch:hover {
+  transform: scale(1.1);
+}
+
+.kb-swatch.is-active {
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--kb-orange);
+}
+
+.kb-pod-estimator {
+  margin-top: 18px;
+  background: var(--kb-tinted);
+  border: 1px solid var(--kb-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.kb-est-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.kb-est-total {
+  font-size: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--kb-border);
+  margin-bottom: 8px;
+}
+
+.kb-est-total strong {
+  color: var(--kb-orange-dark);
+  font-family: var(--kb-font-head);
+  font-size: 20px;
+}
+
+.kb-est-note {
+  font-size: 12px;
+  color: var(--kb-green);
+  font-weight: 600;
+}
+
+.kb-pod-form {
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--kb-shadow);
+  display: grid;
+  gap: 16px;
+}
+
+.kb-pod-form h2 {
+  margin: 6px 0 2px;
+  font-size: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--kb-orange-soft);
+}
+
+.kb-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.kb-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.kb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kb-field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kb-charcoal);
+}
+
+.kb-field input,
+.kb-field select,
+.kb-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px !important;
+  border: 1.5px solid var(--kb-border) !important;
+  border-radius: 8px !important;
+  font-family: var(--kb-font-body) !important;
+  font-size: 14px !important;
+  color: var(--kb-charcoal) !important;
+  background: #FFFFFF !important;
+}
+
+.kb-field input:focus,
+.kb-field select:focus,
+.kb-field textarea:focus {
+  border-color: var(--kb-orange) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14) !important;
+}
+
+.kb-upload-dropzone {
+  position: relative;
+  border: 2px dashed #F97316;
+  background: #FFF7ED;
+  border-radius: 12px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.kb-upload-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.kb-upload-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.kb-upload-icon {
+  font-size: 26px;
+}
+
+.kb-upload-prompt strong {
+  font-family: var(--kb-font-head);
+  font-size: 15px;
+  color: var(--kb-charcoal);
+}
+
+.kb-upload-prompt span {
+  font-size: 12.5px;
+  color: var(--kb-muted);
+}
+
+.kb-upload-filename {
+  color: var(--kb-green) !important;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.kb-pod-submit {
+  width: 100%;
+  padding: 14px 20px !important;
+  font-size: 15px !important;
+}
+
+.kb-pod-feedback {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.kb-pod-feedback.is-success {
+  background: var(--kb-green-soft);
+  color: #166534;
+  border: 1px solid #86EFAC;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.kb-pod-feedback.is-error {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+/* Dedicated Print-Ready Tees Showcase Page */
+.kb-pr-hero-inner {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.kb-pr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.kb-pr-hero-pills {
+  display: grid;
+  gap: 12px;
+}
+
+.kb-pr-pill-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.kb-pr-pill-box strong {
+  display: block;
+  font-family: var(--kb-font-head);
+  color: #FFFFFF;
+  font-size: 15px;
+}
+
+.kb-pr-pill-box span {
+  font-size: 13px;
+  color: #E5E7EB;
+}
+
+.kb-pr-filter-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--kb-border);
+  position: sticky;
+  top: 108px;
+  z-index: 40;
+}
+
+.kb-pr-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.kb-pr-tab {
+  background: var(--kb-tinted);
+  color: var(--kb-charcoal);
+  border: 1px solid var(--kb-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--kb-font-head);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kb-pr-tab:hover,
+.kb-pr-tab.is-active {
+  background: var(--kb-orange);
+  border-color: var(--kb-orange);
+  color: #FFFFFF;
+}
+
+.kb-pr-rich-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.kb-rich-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kb-rich-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--kb-shadow-hover);
+}
+
+.kb-badge-val {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.kb-badge-cotton {
+  background: var(--kb-charcoal);
+  color: #FFFFFF;
+}
+
+.kb-rich-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 16px 18px 18px;
+  gap: 10px;
+}
+
+.kb-rich-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.kb-meta-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--kb-charcoal);
+  background: var(--kb-tinted);
+  border: 1px solid var(--kb-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.kb-rich-title {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.kb-rich-title a {
+  color: var(--kb-charcoal) !important;
+  text-decoration: none !important;
+}
+
+.kb-rich-title a:hover {
+  color: var(--kb-orange) !important;
+}
+
+.kb-rich-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--kb-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .kb-pod-grid,
+  .kb-pr-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .kb-pod-stage {
+    position: static;
+  }
+  .kb-pr-rich-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .kb-form-grid-2,
+  .kb-form-grid-3,
+  .kb-pr-rich-grid {
+    grid-template-columns: 1fr;
+  }
+  .kb-pod-form {
+    padding: 18px;
+  }
+}
