@@ -266,6 +266,8 @@
     syncWishlistUI();
     loadWishlistPage();
     startCountdown();
+    initCustomTeeStudio();
+    initPrintReadyTabs();
 
     // Highlight & focus Login or Register box when arriving from header buttons
     var params = new URLSearchParams(window.location.search);
@@ -284,4 +286,144 @@
       }
     }
   });
+
+  /* ========================================================================
+     6. Print-Ready Tees Filter Tabs (/print-ready-tees/)
+     ======================================================================== */
+  function initPrintReadyTabs() {
+    var $tabs = $('.kb-pr-tab');
+    if (!$tabs.length) return;
+    $tabs.on('click', function () {
+      var filter = $(this).data('filter');
+      $tabs.removeClass('is-active');
+      $(this).addClass('is-active');
+      if (filter === 'all') {
+        $('.kb-pr-group').show();
+      } else {
+        $('.kb-pr-group').hide().filter('[data-group="' + filter + '"]').show();
+      }
+    });
+  }
+
+  /* ========================================================================
+     7. Custom Tee Live Mockup Studio & AJAX Upload (/design-your-tee/)
+     ======================================================================== */
+  function initCustomTeeStudio() {
+    var $form = $('#kb-custom-tee-form');
+    if (!$form.length) return;
+
+    function recalcEstimate() {
+      var base = Number($('#kb-pod-garment option:selected').data('price')) || 115;
+      var add = Number($('#kb-pod-placement option:selected').data('add')) || 74;
+      var qty = Math.max(1, parseInt($('#kb-pod-qty').val(), 10) || 1);
+      var unit = base + add;
+      var discount = 0;
+      if (qty >= 25) discount = 0.25;
+      else if (qty >= 10) discount = 0.15;
+      else if (qty >= 5) discount = 0.10;
+      var finalUnit = Math.round(unit * (1 - discount));
+      var total = finalUnit * qty;
+
+      $('#kb-est-unit').text('R' + finalUnit);
+      $('#kb-est-qty-label').text(qty + (qty === 1 ? ' tee' : ' tees'));
+      $('#kb-est-total').text('R' + total.toLocaleString('en-ZA'));
+
+      if (total >= 1000) {
+        $('#kb-est-note').text(
+          (discount > 0 ? Math.round(discount * 100) + '% bulk discount applied! · ' : '') +
+            '✓ Qualifies for FREE Nationwide SA Delivery!'
+        );
+      } else {
+        $('#kb-est-note').text(
+          (discount > 0 ? Math.round(discount * 100) + '% bulk discount applied! · ' : '') +
+            'Bulk discounts: 10% off 5+ · 15% off 10+ · 25% off 25+ · Free Delivery over R1,000'
+        );
+      }
+    }
+
+    // Swatch live shirt colour change
+    $('#kb-pod-swatches').on('click', '.kb-swatch', function () {
+      var hex = $(this).data('hex');
+      var name = $(this).data('color');
+      $('#kb-pod-swatches .kb-swatch').removeClass('is-active');
+      $(this).addClass('is-active');
+      $('#kb-tee-fill-path').attr('fill', hex);
+      $('#kb-pod-colour').val(name);
+    });
+
+    // Live custom text & ink preview
+    $('#kb-pod-text').on('input', function () {
+      var val = $.trim($(this).val());
+      $('#kb-tee-text-preview').text(val);
+    });
+
+    $('#kb-pod-ink').on('change', function () {
+      var val = $(this).val();
+      if (val && val.charAt(0) === '#') {
+        $('#kb-tee-text-preview').css('color', val);
+      }
+    });
+
+    // Live artwork upload preview on the T-shirt chest!
+    $('#kb-pod-file').on('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) {
+        $('#kb-upload-filename').text('');
+        $('#kb-tee-upload-preview').hide().attr('src', '');
+        return;
+      }
+      $('#kb-upload-filename').text('Selected: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)');
+      if (file.type && file.type.indexOf('image/') === 0) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          $('#kb-tee-upload-preview').attr('src', ev.target.result).show();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        $('#kb-tee-upload-preview').hide();
+      }
+    });
+
+    $('#kb-pod-garment, #kb-pod-placement, #kb-pod-qty').on('change input', recalcEstimate);
+    recalcEstimate();
+
+    // AJAX Form Submit with Multipart File Upload
+    $form.on('submit', function (e) {
+      e.preventDefault();
+      var $btn = $('#kb-pod-submit-btn');
+      var $fb = $('#kb-pod-feedback');
+      var fd = new FormData(this);
+      fd.append('action', 'khubuy_submit_custom_tee');
+      fd.append('nonce', KhubuyConfig.nonce);
+
+      $btn.prop('disabled', true).text('Uploading design & submitting...');
+      $fb.removeClass('is-success is-error').text('');
+
+      $.ajax({
+        url: KhubuyConfig.ajaxUrl,
+        type: 'POST',
+        data: fd,
+        processData: false,
+        contentType: false,
+        success: function (res) {
+          if (res && res.success) {
+            $fb.addClass('is-success').text(res.data.message);
+            showToast('Custom Tee request ' + res.data.ref + ' sent!');
+            $form[0].reset();
+            $('#kb-upload-filename').text('');
+            $('#kb-tee-upload-preview').hide().attr('src', '');
+            recalcEstimate();
+          } else {
+            $fb.addClass('is-error').text((res && res.data && res.data.message) || 'Could not submit request. Please try again.');
+          }
+        },
+        error: function () {
+          $fb.addClass('is-error').text('Connection error while uploading. Please try again.');
+        },
+        complete: function () {
+          $btn.prop('disabled', false).html('&#10084;&#65039; Submit Custom Tee Design &amp; Get Instant Confirmation');
+        }
+      });
+    });
+  }
 })(jQuery);
