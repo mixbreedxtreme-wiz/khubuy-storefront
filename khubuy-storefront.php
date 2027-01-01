@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.7.0
+ * Version:     1.8.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.7.0' );
+define( 'KHUBUY_SF_VERSION', '1.8.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -30,12 +30,13 @@ class Khubuy_Storefront {
 		$defaults = array(
 			'replace_header_footer'   => '1',
 			'free_shipping_threshold' => 1000,
-			'announcement_text'       => "Free Delivery across South Africa on orders over R1,000  •  Shop Local  •  Trusted SA Suppliers",
-			'hero_badge'              => "SOUTH AFRICA'S ONLINE STORE",
-			'hero_title'              => "SHOP SOUTH AFRICA'S BEST DEALS",
-			'hero_subtitle'           => "Up to 60% OFF across Fashion, Workwear, Baby, Electronics, Accessories & Home. Free Delivery over R1,000.",
-			'hero_cta_text'           => 'Shop Now',
-			'hero_cta_url'            => '/shop/',
+			'announcement_text'       => "Valentine's Day Ready (14 Feb)  •  Custom Print-On-Demand & Blank Tees  •  Free Delivery over R1,000",
+			'hero_badge'              => "VALENTINE'S DAY · 14 FEBRUARY SPECIAL",
+			'hero_title'              => "MAKE 14 FEBRUARY SPECIAL",
+			'hero_subtitle'           => "Personalised Print-On-Demand T-Shirts for your Valentine, couple sets, or upcoming event — or shop premium blank print-ready tees nationwide. Free Delivery over R1,000.",
+			'hero_cta_text'           => 'Shop Print-Ready Tees',
+			'hero_cta_url'            => '/product-category/t-shirts-ready-for-print/',
+			'hero_image_url'          => 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg',
 		);
 		$saved = get_option( 'khubuy_sf_options', array() );
 		if ( ! is_array( $saved ) ) {
@@ -193,6 +194,17 @@ class Khubuy_Storefront {
 		);
 
 		$mega_departments = array(
+			array(
+				'label' => 'T-Shirts Ready for Print',
+				'slug'  => 't-shirts-ready-for-print',
+				'subs'  => array(
+					'blank-t-shirts'       => 'Blank T-Shirts (145g–220g)',
+					'blank-golfers'        => 'Blank Golfers & Polos',
+					'blank-hoodies-fleece' => 'Blank Hoodies & Fleece',
+					'blank-jackets'        => 'Blank Jackets',
+					'kids-blank-apparel'   => 'Kids Print-Ready Apparel',
+				),
+			),
 			array(
 				'label' => 'Electronics',
 				'slug'  => 'electronics',
@@ -865,8 +877,9 @@ class Khubuy_Storefront {
 		$clean['hero_badge']              = isset( $input['hero_badge'] ) ? sanitize_text_field( $input['hero_badge'] ) : '';
 		$clean['hero_title']              = isset( $input['hero_title'] ) ? sanitize_text_field( $input['hero_title'] ) : '';
 		$clean['hero_subtitle']           = isset( $input['hero_subtitle'] ) ? sanitize_text_field( $input['hero_subtitle'] ) : '';
-		$clean['hero_cta_text']           = isset( $input['hero_cta_text'] ) ? sanitize_text_field( $input['hero_cta_text'] ) : 'Shop Now';
-		$clean['hero_cta_url']            = isset( $input['hero_cta_url'] ) ? esc_url_raw( $input['hero_cta_url'] ) : '/shop/';
+		$clean['hero_cta_text']           = isset( $input['hero_cta_text'] ) ? sanitize_text_field( $input['hero_cta_text'] ) : 'Shop Print-Ready Tees';
+		$clean['hero_cta_url']            = isset( $input['hero_cta_url'] ) ? esc_url_raw( $input['hero_cta_url'] ) : '/product-category/t-shirts-ready-for-print/';
+		$clean['hero_image_url']          = isset( $input['hero_image_url'] ) ? esc_url_raw( $input['hero_image_url'] ) : '';
 		return $clean;
 	}
 
@@ -914,6 +927,13 @@ class Khubuy_Storefront {
 						<td>
 							<input type="text" name="khubuy_sf_options[hero_cta_text]" value="<?php echo esc_attr( $opts['hero_cta_text'] ); ?>" class="regular-text" />
 							<input type="text" name="khubuy_sf_options[hero_cta_url]" value="<?php echo esc_attr( $opts['hero_cta_url'] ); ?>" class="regular-text" />
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Hero Campaign Image URL</th>
+						<td>
+							<input type="url" name="khubuy_sf_options[hero_image_url]" value="<?php echo esc_attr( $opts['hero_image_url'] ); ?>" class="large-text" placeholder="https://khubuy.co.za/wp-content/uploads/..." />
+							<p class="description">Swap this image URL anytime to launch a new seasonal campaign banner.</p>
 						</td>
 					</tr>
 				</table>
