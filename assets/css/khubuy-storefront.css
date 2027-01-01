@@ -2548,3 +2548,453 @@ body.khubuy-brand .woocommerce button.button:hover {
     padding: 18px;
   }
 }
+
+/* ==========================================================================
+   v2.0.0: 3-Banner Hero Slider, Auto-Sliding Couples Carousel & 15s WhatsApp
+   ========================================================================== */
+.kb-hero-slider {
+  position: relative;
+  overflow: hidden;
+  background: #111827;
+}
+
+.kb-hero-slides {
+  position: relative;
+}
+
+.kb-hero-slide {
+  display: none;
+  animation: kbFadeSlide 0.45s ease;
+}
+
+.kb-hero-slide.is-active {
+  display: block;
+}
+
+.kb-hero-slide-2 {
+  background: linear-gradient(135deg, #111827 0%, #1F2937 58%, #EA580C 100%) !important;
+}
+
+.kb-hero-slide-3 {
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 58%, #C2410C 100%) !important;
+}
+
+@keyframes kbFadeSlide {
+  from { opacity: 0.45; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.kb-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(17, 24, 39, 0.62);
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.kb-slider-arrow:hover {
+  background: var(--kb-orange);
+  border-color: var(--kb-orange);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.kb-slider-prev { left: 16px; }
+.kb-slider-next { right: 16px; }
+
+.kb-hero-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+}
+
+.kb-hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.kb-hero-dot.is-active {
+  width: 28px;
+  background: #FFFFFF;
+}
+
+/* Auto-Sliding Couples & Valentine's T-Shirts Carousel */
+.kb-val-carousel-section {
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+  border-bottom: 1px solid #FFEDD5;
+}
+
+.kb-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kb-c-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--kb-border);
+  background: #FFFFFF;
+  color: var(--kb-charcoal);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.kb-c-arrow:hover {
+  background: var(--kb-orange);
+  border-color: var(--kb-orange);
+  color: #FFFFFF;
+}
+
+.kb-val-track-viewport {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 6px 2px 12px;
+}
+
+.kb-val-track-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.kb-val-track {
+  display: flex;
+  gap: 18px;
+}
+
+.kb-val-slide-card {
+  flex: 0 0 265px;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--kb-charcoal) !important;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kb-val-slide-card:hover {
+  transform: translateY(-4px);
+  border-color: #DC2626;
+  box-shadow: var(--kb-shadow-hover);
+}
+
+.kb-val-slide-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  padding: 12px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.kb-val-slide-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kb-val-slide-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.kb-val-slide-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.kb-val-slide-body h3 {
+  margin: 0;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 38px;
+}
+
+.kb-val-slide-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.kb-val-slide-price strong {
+  font-family: var(--kb-font-head);
+  font-size: 19px;
+  color: var(--kb-charcoal);
+}
+
+.kb-val-slide-price span {
+  font-size: 13px;
+  color: var(--kb-muted);
+  text-decoration: line-through;
+}
+
+.kb-val-slide-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kb-orange);
+  color: #FFFFFF;
+  font-family: var(--kb-font-head);
+  font-weight: 700;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.kb-val-slide-card:hover .kb-val-slide-cta {
+  background: var(--kb-charcoal);
+}
+
+/* Contact Form */
+.kb-contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+/* Floating WhatsApp Widget + 15s Popup */
+.kb-wa-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 99980;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--kb-font-body);
+}
+
+.kb-wa-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-family: var(--kb-font-head);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(22, 163, 74, 0.38);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.kb-wa-fab:hover {
+  background: #16A34A;
+  transform: translateY(-2px);
+}
+
+.kb-wa-popup {
+  display: none;
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(17, 24, 39, 0.25);
+  border: 1px solid var(--kb-border);
+  animation: kbWaPop 0.28s ease;
+}
+
+.kb-wa-popup.is-open {
+  display: block;
+}
+
+@keyframes kbWaPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.kb-wa-head {
+  background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kb-wa-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kb-wa-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.kb-wa-head strong {
+  display: block;
+  font-family: var(--kb-font-head);
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.kb-wa-head span {
+  font-size: 12px;
+  color: #D1FAE5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kb-wa-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ADE80;
+  display: inline-block;
+}
+
+.kb-wa-close {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kb-wa-body {
+  background: #ECE5DD;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.kb-wa-bubble {
+  background: #FFFFFF;
+  border-radius: 0 12px 12px 12px;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1F2937;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.kb-wa-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kb-wa-chip {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1F2937;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kb-wa-chip:hover {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #166534;
+}
+
+.kb-wa-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.kb-wa-form input {
+  flex: 1;
+  padding: 9px 12px !important;
+  border: 1px solid #D1D5DB !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  font-size: 13.5px !important;
+  color: #1F2937 !important;
+}
+
+.kb-wa-send-btn {
+  background: #16A34A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 0 15px;
+  font-family: var(--kb-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kb-wa-send-btn:hover {
+  background: #15803D;
+}
+
+@media (max-width: 768px) {
+  .kb-slider-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .kb-slider-prev { left: 8px; }
+  .kb-slider-next { right: 8px; }
+  .kb-wa-fab-label { display: none; }
+  .kb-wa-fab { padding: 13px; }
+  .kb-val-slide-card { flex: 0 0 220px; }
+}
