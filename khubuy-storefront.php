@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.6.0
+ * Version:     1.7.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.6.0' );
+define( 'KHUBUY_SF_VERSION', '1.7.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -180,6 +180,7 @@ class Khubuy_Storefront {
 		$current_user = $logged_in ? wp_get_current_user() : null;
 
 		$nav_categories = array(
+			array( 'label' => 'Print-Ready Tees', 'slug' => 't-shirts-ready-for-print' ),
 			array( 'label' => 'Backup Power', 'slug' => 'load-shedding-power' ),
 			array( 'label' => 'Electronics', 'slug' => 'electronics' ),
 			array( 'label' => 'Beauty', 'slug' => 'beauty' ),
@@ -206,9 +207,10 @@ class Khubuy_Storefront {
 				'label' => 'Fashion',
 				'slug'  => 'fashion',
 				'subs'  => array(
-					'mens-fashion'   => "Men's Fashion",
-					'womens-fashion' => "Women's Fashion",
-					'kids-footwear'  => 'Kids & Footwear',
+					't-shirts-ready-for-print' => 'T-Shirts Ready for Print',
+					'mens-fashion'             => "Men's Fashion",
+					'womens-fashion'           => "Women's Fashion",
+					'kids-footwear'            => 'Kids & Footwear',
 				),
 			),
 			array(
@@ -305,6 +307,7 @@ class Khubuy_Storefront {
 						<input type="hidden" name="post_type" value="product" />
 						<select name="product_cat" class="kb-search-cat" aria-label="Filter by department">
 							<option value="">All Departments</option>
+							<option value="t-shirts-ready-for-print">T-Shirts Ready for Print</option>
 							<option value="load-shedding-power">Backup Power</option>
 							<option value="electronics">Electronics</option>
 							<option value="beauty">Beauty</option>
