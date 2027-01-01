@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.8.0
+ * Version:     1.9.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,11 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.8.0' );
+define( 'KHUBUY_SF_VERSION', '1.9.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
 require_once KHUBUY_SF_PATH . 'includes/class-khubuy-shortcodes.php';
+require_once KHUBUY_SF_PATH . 'includes/class-khubuy-custom-tees.php';
 require_once KHUBUY_SF_PATH . 'includes/class-khubuy-updater.php';
 
 class Khubuy_Storefront {
@@ -35,7 +36,7 @@ class Khubuy_Storefront {
 			'hero_title'              => "MAKE 14 FEBRUARY SPECIAL",
 			'hero_subtitle'           => "Personalised Print-On-Demand T-Shirts for your Valentine, couple sets, or upcoming event — or shop premium blank print-ready tees nationwide. Free Delivery over R1,000.",
 			'hero_cta_text'           => 'Shop Print-Ready Tees',
-			'hero_cta_url'            => '/product-category/t-shirts-ready-for-print/',
+			'hero_cta_url'            => '/print-ready-tees/',
 			'hero_image_url'          => 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg',
 		);
 		$saved = get_option( 'khubuy_sf_options', array() );
@@ -81,6 +82,7 @@ class Khubuy_Storefront {
 
 		// Shortcodes & 1-click native GitHub Release updater.
 		Khubuy_Shortcodes::init();
+		Khubuy_Custom_Tees::init();
 		Khubuy_Updater::init( __FILE__ );
 
 		// Admin settings page.
@@ -415,7 +417,10 @@ class Khubuy_Storefront {
 					</div>
 
 					<div class="kb-dept-links">
+						<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-dept-link kb-dept-val">&#10084;&#65039; 14 Feb &amp; Print-Ready Tees</a>
+						<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-dept-link">&#127912; Design Your Tee</a>
 						<?php foreach ( $nav_categories as $cat ) :
+							if ( 't-shirts-ready-for-print' === $cat['slug'] ) { continue; }
 							$term_link = get_term_link( $cat['slug'], 'product_cat' );
 							$url       = is_wp_error( $term_link ) ? $shop_url : $term_link;
 							?>
@@ -939,6 +944,37 @@ class Khubuy_Storefront {
 				</table>
 				<?php submit_button(); ?>
 			</form>
+			<hr />
+			<h2>Custom Tee &amp; Print-On-Demand Requests</h2>
+			<?php
+			$pod_reqs = get_option( 'khubuy_custom_tee_requests', array() );
+			if ( ! empty( $pod_reqs ) && is_array( $pod_reqs ) ) :
+				?>
+				<table class="widefat striped" style="margin-bottom:24px;">
+					<thead>
+						<tr>
+							<th>Ref / Date</th>
+							<th>Customer</th>
+							<th>Garment &amp; Specs</th>
+							<th>Custom Text / Notes</th>
+							<th>Artwork File</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $pod_reqs as $req ) : ?>
+							<tr>
+								<td><strong><?php echo esc_html( $req['ref'] ?? '' ); ?></strong><br/><small><?php echo esc_html( $req['created_at'] ?? '' ); ?></small></td>
+								<td><?php echo esc_html( $req['name'] ?? '' ); ?><br/><?php echo esc_html( $req['phone'] ?? '' ); ?><br/><small><?php echo esc_html( $req['email'] ?? '' ); ?> (<?php echo esc_html( $req['city'] ?? '' ); ?>)</small></td>
+								<td><strong><?php echo esc_html( (string) ( $req['qty'] ?? 1 ) ); ?>x <?php echo esc_html( $req['garment'] ?? '' ); ?></strong><br/>Colour: <?php echo esc_html( $req['colour'] ?? '' ); ?> | Size: <?php echo esc_html( $req['size'] ?? '' ); ?><br/>Placement: <?php echo esc_html( $req['placement'] ?? '' ); ?></td>
+								<td>Text: <em><?php echo esc_html( $req['text'] ?? '' ); ?></em><br/>Occasion: <?php echo esc_html( $req['occasion'] ?? '' ); ?> (<?php echo esc_html( $req['needed_by'] ?? '' ); ?>)<br/><small><?php echo esc_html( $req['notes'] ?? '' ); ?></small></td>
+								<td><?php if ( ! empty( $req['design_url'] ) ) : ?><a href="<?php echo esc_url( $req['design_url'] ); ?>" target="_blank" class="button button-small">Download Artwork</a><?php else : ?><em>Text / Brief only</em><?php endif; ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php else : ?>
+				<p>No custom tee design requests submitted yet. Form lives at <code>/design-your-tee/</code>.</p>
+			<?php endif; ?>
 			<hr />
 			<h2>Newsletter Subscribers (<?php echo esc_html( (string) count( (array) $subs ) ); ?>)</h2>
 			<?php if ( ! empty( $subs ) ) : ?>
