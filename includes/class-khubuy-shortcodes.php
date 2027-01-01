@@ -176,13 +176,14 @@ class Khubuy_Shortcodes {
 		// Catchy, unique Khubuy department showcases (replacing the generic category icon grid).
 		$department_showcases = array(
 			array(
-				'pill'       => '&#128085; READY FOR PRINT',
+				'pill'       => '&#10084;&#65039; 14 FEB &amp; PRINT READY',
 				'pill_class' => 'kb-flash-pill',
 				'title'      => 'T-Shirts Ready for Print',
-				'subtitle'   => 'Blank Lightweight, Heavyweight 180g, Premium 220g, Dry-Fit, Long Sleeve &amp; Kids Tees — in stock across sizes &amp; colours',
-				'cats'       => array( 'blank-t-shirts' ),
+				'subtitle'   => 'Funky Valentine\'s printed tees &amp; blank 180g/220g 100% cotton tees — pick your size, colour &amp; quantity',
+				'cats'       => array( 'valentines-day-tees', 'blank-t-shirts' ),
 				'link_slug'  => 't-shirts-ready-for-print',
-				'link_text'  => 'Shop All Blank Apparel',
+				'link_url'   => home_url( '/print-ready-tees/' ),
+				'link_text'  => 'Explore All Print-Ready & Valentine Tees',
 				'bg_class'   => 'kb-section-white',
 				'limit'      => 8,
 			),
@@ -310,10 +311,10 @@ class Khubuy_Shortcodes {
 						<h1 class="kb-hero-title"><?php echo esc_html( $opts['hero_title'] ); ?></h1>
 						<p class="kb-hero-subtitle"><?php echo esc_html( $opts['hero_subtitle'] ); ?></p>
 						<div class="kb-hero-ctas">
-							<a href="<?php echo esc_url( home_url( $opts['hero_cta_url'] ) ); ?>" class="kb-btn-hero-primary">
+							<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-btn-hero-primary">
 								<?php echo esc_html( $opts['hero_cta_text'] ); ?> &rarr;
 							</a>
-							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="kb-btn-hero-secondary">
+							<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-btn-hero-secondary">
 								&#10084;&#65039; Design Your Custom Tee
 							</a>
 						</div>
@@ -420,7 +421,7 @@ class Khubuy_Shortcodes {
 									<p class="kb-section-sub"><?php echo esc_html( $sec['subtitle'] ); ?></p>
 								</div>
 							</div>
-							<a href="<?php echo esc_url( self::cat_url( $sec['link_slug'], $shop_url ) ); ?>" class="kb-view-all"><?php echo esc_html( $sec['link_text'] ); ?> &rarr;</a>
+							<a href="<?php echo esc_url( ! empty( $sec['link_url'] ) ? $sec['link_url'] : self::cat_url( $sec['link_slug'], $shop_url ) ); ?>" class="kb-view-all"><?php echo esc_html( $sec['link_text'] ); ?> &rarr;</a>
 						</div>
 
 						<div class="kb-product-grid">
