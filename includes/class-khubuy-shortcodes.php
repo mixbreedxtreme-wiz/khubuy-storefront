@@ -299,43 +299,150 @@ class Khubuy_Shortcodes {
 			),
 		);
 
+		$val_slider_tees = self::get_products(
+			array(
+				'category' => array( 'valentines-day-tees' ),
+				'limit'    => 12,
+				'orderby'  => 'date',
+				'order'    => 'DESC',
+			)
+		);
+
 		ob_start();
 		?>
 		<div class="kb-home">
 
-			<!-- 1. HERO BANNER (Valentine's 14 Feb Print-On-Demand Campaign) -->
-			<section class="kb-hero">
-				<div class="kb-container kb-hero-grid">
-					<div class="kb-hero-content">
-						<span class="kb-hero-eyebrow">&#10084;&#65039; <?php echo esc_html( $opts['hero_badge'] ); ?></span>
-						<h1 class="kb-hero-title"><?php echo esc_html( $opts['hero_title'] ); ?></h1>
-						<p class="kb-hero-subtitle"><?php echo esc_html( $opts['hero_subtitle'] ); ?></p>
-						<div class="kb-hero-ctas">
-							<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-btn-hero-primary">
-								<?php echo esc_html( $opts['hero_cta_text'] ); ?> &rarr;
-							</a>
-							<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-btn-hero-secondary">
-								&#10084;&#65039; Design Your Custom Tee
-							</a>
-						</div>
-						<div class="kb-hero-perks">
-							<span>&#10003; Valentine's &amp; Event Print-On-Demand</span>
-							<span>&#10003; Free Delivery over R<?php echo esc_html( number_format( $threshold, 0 ) ); ?></span>
-							<span>&#10003; Fast Nationwide SA Courier</span>
+			<!-- 1. MULTI-SLIDE HERO BANNER CAROUSEL (3 Banners + Left/Right Arrows) -->
+			<section class="kb-hero-slider" id="kb-hero-slider" aria-label="Featured Khubuy Campaigns">
+				<button type="button" class="kb-slider-arrow kb-slider-prev" id="kb-hero-prev" aria-label="Previous banner">&#10094;</button>
+				<button type="button" class="kb-slider-arrow kb-slider-next" id="kb-hero-next" aria-label="Next banner">&#10095;</button>
+
+				<div class="kb-hero-slides" id="kb-hero-slides">
+					<!-- SLIDE 1: Valentine's 14 Feb Print-On-Demand -->
+					<div class="kb-hero kb-hero-slide is-active" data-slide="0">
+						<div class="kb-container kb-hero-grid">
+							<div class="kb-hero-content">
+								<span class="kb-hero-eyebrow">&#10084;&#65039; <?php echo esc_html( $opts['hero_badge'] ); ?></span>
+								<h1 class="kb-hero-title"><?php echo esc_html( $opts['hero_title'] ); ?></h1>
+								<p class="kb-hero-subtitle"><?php echo esc_html( $opts['hero_subtitle'] ); ?></p>
+								<div class="kb-hero-ctas">
+									<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-btn-hero-primary">
+										<?php echo esc_html( $opts['hero_cta_text'] ); ?> &rarr;
+									</a>
+									<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-btn-hero-secondary">
+										&#10084;&#65039; Design Your Custom Tee
+									</a>
+								</div>
+								<div class="kb-hero-perks">
+									<span>&#10003; Valentine's &amp; Event Print-On-Demand</span>
+									<span>&#10003; Free Delivery over R<?php echo esc_html( number_format( $threshold, 0 ) ); ?></span>
+									<span>&#10003; Fast Nationwide SA Courier</span>
+								</div>
+							</div>
+
+							<div class="kb-hero-visual-card">
+								<img src="<?php echo esc_url( ! empty( $opts['hero_image_url'] ) ? $opts['hero_image_url'] : 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg' ); ?>"
+									alt="Personalised Valentine's Day black T-shirts with red print — Make 14 February Special on Khubuy" />
+								<div class="kb-hero-visual-caption">
+									<div>
+										<strong>Custom Couple &amp; Event T-Shirts</strong>
+										<span>Ready for Print-On-Demand &middot; Sizes XS–7XL</span>
+									</div>
+									<span class="kb-hero-visual-badge">14 FEB SPECIAL</span>
+								</div>
+							</div>
 						</div>
 					</div>
 
-					<div class="kb-hero-visual-card">
-						<img src="<?php echo esc_url( ! empty( $opts['hero_image_url'] ) ? $opts['hero_image_url'] : 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg' ); ?>"
-							alt="Personalised Valentine's Day black T-shirts with red print — Make 14 February Special on Khubuy" />
-						<div class="kb-hero-visual-caption">
-							<div>
-								<strong>Custom Couple &amp; Event T-Shirts</strong>
-								<span>Ready for Print-On-Demand · Sizes XS–7XL</span>
+					<!-- SLIDE 2: 100% Cotton Blanks & Bulk Print Studio -->
+					<div class="kb-hero kb-hero-slide kb-hero-slide-2" data-slide="1">
+						<div class="kb-container kb-hero-grid">
+							<div class="kb-hero-content">
+								<span class="kb-hero-eyebrow">&#128085; WHOLESALE-GRADE BLANKS &middot; BULK PRINT DISCOUNTS</span>
+								<h2 class="kb-hero-title">100% COTTON BLANKS READY FOR PRINT</h2>
+								<p class="kb-hero-subtitle">Launch your clothing brand, event merch, or staff uniforms with genuine 145g, 180g &amp; 220g cotton tees, golfers, hoodies &amp; workwear — up to 22 colours &amp; 25% bulk print savings.</p>
+								<div class="kb-hero-ctas">
+									<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-btn-hero-primary">
+										Shop Blank Apparel &rarr;
+									</a>
+									<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-btn-hero-secondary">
+										&#127912; Upload Your Artwork
+									</a>
+								</div>
+								<div class="kb-hero-perks">
+									<span>&#10003; Sizes XS to 7XL &amp; Kids</span>
+									<span>&#10003; DTF, Vinyl &amp; Screen Print Ready</span>
+									<span>&#10003; WhatsApp 084 283 9292</span>
+								</div>
 							</div>
-							<span class="kb-hero-visual-badge">14 FEB SPECIAL</span>
+
+							<div class="kb-hero-cards">
+								<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag kb-promo-tag-green">FROM R89 / TEE</span>
+									<strong>Lightweight &amp; Heavyweight 180g Tees</strong>
+									<span>Up to 22 vibrant colours in stock now</span>
+								</a>
+								<a href="<?php echo esc_url( home_url( '/design-your-tee/' ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag">UP TO 25% OFF BULK</span>
+									<strong>Live Custom Tee Studio</strong>
+									<span>Upload your design &amp; preview it live</span>
+								</a>
+								<a href="<?php echo esc_url( self::cat_url( 'blank-hoodies-fleece', $shop_url ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag">BRANDING ESSENTIALS</span>
+									<strong>Golfers, Hoodies, Jackets &amp; Conti Suits</strong>
+									<span>Ready for corporate &amp; team branding</span>
+								</a>
+							</div>
 						</div>
 					</div>
+
+					<!-- SLIDE 3: South Africa's Best Daily Deals & Backup Power -->
+					<div class="kb-hero kb-hero-slide kb-hero-slide-3" data-slide="2">
+						<div class="kb-container kb-hero-grid">
+							<div class="kb-hero-content">
+								<span class="kb-hero-eyebrow">&#128293; SOUTH AFRICA'S ONLINE DEPARTMENT STORE</span>
+								<h2 class="kb-hero-title">SHOP SOUTH AFRICA'S BEST DEALS</h2>
+								<p class="kb-hero-subtitle">Save big on Load-Shedding Backup Power, DIY Tools, Kitchen Heroes, Beauty, Workwear &amp; Braai Gear — delivered nationwide via Bob Go &amp; The Courier Guy.</p>
+								<div class="kb-hero-ctas">
+									<a href="<?php echo esc_url( $deals_url ); ?>" class="kb-btn-hero-primary" style="background:#1F2937;">
+										&#128293; View Today's Flash Deals &rarr;
+									</a>
+									<a href="<?php echo esc_url( self::cat_url( 'load-shedding-power', $shop_url ) ); ?>" class="kb-btn-hero-secondary">
+										&#9889; Backup Power Deals
+									</a>
+								</div>
+								<div class="kb-hero-perks">
+									<span>&#10003; Free Delivery over R<?php echo esc_html( number_format( $threshold, 0 ) ); ?></span>
+									<span>&#10003; Secure Payfast &amp; EFT</span>
+									<span>&#10003; Local SA Suppliers</span>
+								</div>
+							</div>
+
+							<div class="kb-hero-cards">
+								<a href="<?php echo esc_url( self::cat_url( 'load-shedding-power', $shop_url ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag kb-promo-tag-green">STAY CONNECTED</span>
+									<strong>Wi-Fi UPS &amp; 300W Power Stations</strong>
+									<span>Beat load shedding at home &amp; office</span>
+								</a>
+								<a href="<?php echo esc_url( self::cat_url( 'diy-tools', $shop_url ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag">IN-DEMAND DIY</span>
+									<strong>Drills, Toolkits &amp; Pressure Washers</strong>
+									<span>Built tough for South African projects</span>
+								</a>
+								<a href="<?php echo esc_url( self::cat_url( 'beauty', $shop_url ) ); ?>" class="kb-hero-promo-card">
+									<span class="kb-promo-tag">WHAT'S HOT IN BEAUTY</span>
+									<strong>Skincare, Serums &amp; Styling Tools</strong>
+									<span>Trending local favourites in stock</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="kb-hero-dots" id="kb-hero-dots" aria-label="Banner slide selector">
+					<button type="button" class="kb-hero-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+					<button type="button" class="kb-hero-dot" data-slide="1" aria-label="Slide 2"></button>
+					<button type="button" class="kb-hero-dot" data-slide="2" aria-label="Slide 3"></button>
 				</div>
 			</section>
 
@@ -357,6 +464,58 @@ class Khubuy_Shortcodes {
 					</div>
 				</div>
 			</section>
+
+			<!-- 2B. AUTO-SLIDING COUPLES & VALENTINE'S DAY T-SHIRTS CAROUSEL -->
+			<?php if ( ! empty( $val_slider_tees ) ) : ?>
+				<section class="kb-section kb-val-carousel-section">
+					<div class="kb-container">
+						<div class="kb-section-head kb-deals-head">
+							<div class="kb-deals-title-wrap">
+								<span class="kb-flash-pill" style="background:#DC2626;">&#10084;&#65039; 14 FEB COUPLES DROP</span>
+								<div>
+									<h2 class="kb-section-title">Trending Couples &amp; Valentine's T-Shirts</h2>
+									<p class="kb-section-sub">Tap any T-shirt to choose your sizes, colours &amp; buy now — printed on 180g &amp; 220g 100% cotton</p>
+								</div>
+							</div>
+							<div class="kb-carousel-controls">
+								<button type="button" class="kb-c-arrow" id="kb-val-prev" aria-label="Slide left">&#10094;</button>
+								<button type="button" class="kb-c-arrow" id="kb-val-next" aria-label="Slide right">&#10095;</button>
+								<a href="<?php echo esc_url( home_url( '/print-ready-tees/' ) ); ?>" class="kb-view-all">View All &rarr;</a>
+							</div>
+						</div>
+
+						<div class="kb-val-track-viewport" id="kb-val-viewport">
+							<div class="kb-val-track" id="kb-val-track">
+								<?php foreach ( $val_slider_tees as $vp ) :
+									$vid    = $vp->get_id();
+									$vurl   = get_permalink( $vid );
+									$vimgid = $vp->get_image_id();
+									$vimg   = $vimgid ? wp_get_attachment_image_url( $vimgid, 'woocommerce_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' );
+									$vprice = $vp->is_type( 'variable' ) ? (float) $vp->get_variation_price( 'min', true ) : (float) $vp->get_price();
+									$vreg   = $vp->is_type( 'variable' ) ? (float) $vp->get_variation_regular_price( 'min', true ) : (float) $vp->get_regular_price();
+									?>
+									<a href="<?php echo esc_url( $vurl ); ?>" class="kb-val-slide-card">
+										<div class="kb-val-slide-img">
+											<span class="kb-val-slide-tag">&#10084;&#65039; 14 FEB</span>
+											<img src="<?php echo esc_url( $vimg ); ?>" alt="<?php echo esc_attr( $vp->get_name() ); ?>" loading="lazy" />
+										</div>
+										<div class="kb-val-slide-body">
+											<h3><?php echo esc_html( $vp->get_name() ); ?></h3>
+											<div class="kb-val-slide-price">
+												<strong>R<?php echo esc_html( number_format( $vprice, 0 ) ); ?></strong>
+												<?php if ( $vreg > $vprice ) : ?>
+													<span>R<?php echo esc_html( number_format( $vreg, 0 ) ); ?></span>
+												<?php endif; ?>
+											</div>
+											<span class="kb-val-slide-cta">Buy Now &rarr;</span>
+										</div>
+									</a>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					</div>
+				</section>
+			<?php endif; ?>
 
 			<!-- 3. TODAY'S FLASH DEALS -->
 			<section class="kb-section kb-section-tinted">
