@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     1.9.0
+ * Version:     2.0.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '1.9.0' );
+define( 'KHUBUY_SF_VERSION', '2.0.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -38,6 +38,9 @@ class Khubuy_Storefront {
 			'hero_cta_text'           => 'Shop Print-Ready Tees',
 			'hero_cta_url'            => '/print-ready-tees/',
 			'hero_image_url'          => 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg',
+			'whatsapp_number'         => '27842839292',
+			'whatsapp_display'        => '084 283 9292',
+			'whatsapp_popup_delay'    => 15,
 		);
 		$saved = get_option( 'khubuy_sf_options', array() );
 		if ( ! is_array( $saved ) ) {
@@ -135,6 +138,8 @@ class Khubuy_Storefront {
 				'wishlistUrl'  => home_url( '/wishlist/' ),
 				'currency'     => 'R',
 				'freeShipMin'  => (float) $opts['free_shipping_threshold'],
+				'waNumber'     => preg_replace( '/[^0-9]/', '', (string) $opts['whatsapp_number'] ),
+				'waDelaySec'   => (int) $opts['whatsapp_popup_delay'],
 			)
 		);
 	}
@@ -566,6 +571,47 @@ class Khubuy_Storefront {
 
 		<!-- Toast Notification -->
 		<div class="kb-toast" id="kb-toast" role="status" aria-live="polite"></div>
+
+		<!-- Floating WhatsApp Widget + 15-Second Auto Popup (084 283 9292) -->
+		<?php
+		$wa_num  = preg_replace( '/[^0-9]/', '', (string) $opts['whatsapp_number'] );
+		$wa_disp = ! empty( $opts['whatsapp_display'] ) ? $opts['whatsapp_display'] : '084 283 9292';
+		if ( ! empty( $wa_num ) ) :
+			?>
+			<div class="kb-wa-widget" id="kb-wa-widget">
+				<div class="kb-wa-popup" id="kb-wa-popup" aria-hidden="true" role="dialog" aria-label="Chat with Khubuy on WhatsApp">
+					<div class="kb-wa-head">
+						<div class="kb-wa-head-info">
+							<span class="kb-wa-avatar" aria-hidden="true">&#128172;</span>
+							<div>
+								<strong>Khubuy Support</strong>
+								<span><span class="kb-wa-online-dot"></span> WhatsApp &middot; <?php echo esc_html( $wa_disp ); ?></span>
+							</div>
+						</div>
+						<button type="button" class="kb-wa-close" id="kb-wa-close" aria-label="Close WhatsApp popup">&times;</button>
+					</div>
+					<div class="kb-wa-body">
+						<div class="kb-wa-bubble">
+							Hi there! &#128075; Need help with <strong>Valentine's 14 Feb couple tees</strong>, custom printing, or an order? Chat straight with us on WhatsApp!
+						</div>
+						<div class="kb-wa-quick-replies">
+							<button type="button" class="kb-wa-chip" data-msg="Hi Khubuy! I want to order Valentine's 14 Feb Couple T-Shirts.">&#10084;&#65039; Valentine's Couple Tees</button>
+							<button type="button" class="kb-wa-chip" data-msg="Hi Khubuy! I want a custom print or bulk blank T-shirt quote.">&#127912; Custom Print / Bulk Quote</button>
+							<button type="button" class="kb-wa-chip" data-msg="Hi Khubuy! I need help with delivery or an order.">&#128230; Order &amp; Delivery Help</button>
+						</div>
+						<form class="kb-wa-form" id="kb-wa-form">
+							<input type="text" id="kb-wa-input" placeholder="Type your message..." autocomplete="off" />
+							<button type="submit" class="kb-wa-send-btn">Chat &rarr;</button>
+						</form>
+					</div>
+				</div>
+
+				<button type="button" class="kb-wa-fab" id="kb-wa-fab" aria-label="Chat on WhatsApp (<?php echo esc_attr( $wa_disp ); ?>)">
+					<svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75A12.76 12.76 0 0 0 16.01 28.8c7.07 0 12.8-5.74 12.8-12.8 0-7.06-5.73-12.8-12.8-12.8zm0 23.43c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.96 1.04 1.06-3.86-.26-.41a10.56 10.56 0 0 1-1.63-5.63c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.63 4.77 10.63 10.63 0 5.87-4.77 10.63-10.5 10.63zm5.84-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.22-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+					<span class="kb-wa-fab-label">WhatsApp Us</span>
+				</button>
+			</div>
+		<?php endif; ?>
 		<?php
 	}
 
@@ -885,6 +931,9 @@ class Khubuy_Storefront {
 		$clean['hero_cta_text']           = isset( $input['hero_cta_text'] ) ? sanitize_text_field( $input['hero_cta_text'] ) : 'Shop Print-Ready Tees';
 		$clean['hero_cta_url']            = isset( $input['hero_cta_url'] ) ? esc_url_raw( $input['hero_cta_url'] ) : '/product-category/t-shirts-ready-for-print/';
 		$clean['hero_image_url']          = isset( $input['hero_image_url'] ) ? esc_url_raw( $input['hero_image_url'] ) : '';
+		$clean['whatsapp_number']         = isset( $input['whatsapp_number'] ) ? preg_replace( '/[^0-9]/', '', (string) $input['whatsapp_number'] ) : '27842839292';
+		$clean['whatsapp_display']        = isset( $input['whatsapp_display'] ) ? sanitize_text_field( $input['whatsapp_display'] ) : '084 283 9292';
+		$clean['whatsapp_popup_delay']    = isset( $input['whatsapp_popup_delay'] ) ? absint( $input['whatsapp_popup_delay'] ) : 15;
 		return $clean;
 	}
 
@@ -939,6 +988,14 @@ class Khubuy_Storefront {
 						<td>
 							<input type="url" name="khubuy_sf_options[hero_image_url]" value="<?php echo esc_attr( $opts['hero_image_url'] ); ?>" class="large-text" placeholder="https://khubuy.co.za/wp-content/uploads/..." />
 							<p class="description">Swap this image URL anytime to launch a new seasonal campaign banner.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">WhatsApp Number &amp; Popup Delay</th>
+						<td>
+							<input type="text" name="khubuy_sf_options[whatsapp_number]" value="<?php echo esc_attr( $opts['whatsapp_number'] ); ?>" class="regular-text" placeholder="27842839292" />
+							<input type="text" name="khubuy_sf_options[whatsapp_display]" value="<?php echo esc_attr( $opts['whatsapp_display'] ); ?>" class="regular-text" placeholder="084 283 9292" />
+							<input type="number" name="khubuy_sf_options[whatsapp_popup_delay]" value="<?php echo esc_attr( (string) $opts['whatsapp_popup_delay'] ); ?>" class="small-text" /> sec delay
 						</td>
 					</tr>
 				</table>
