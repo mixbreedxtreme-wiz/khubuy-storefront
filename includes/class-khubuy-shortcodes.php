@@ -179,11 +179,12 @@ class Khubuy_Shortcodes {
 				'pill'       => '&#128085; READY FOR PRINT',
 				'pill_class' => 'kb-flash-pill',
 				'title'      => 'T-Shirts Ready for Print',
-				'subtitle'   => 'Blank 160g, 180g, 220g cotton &amp; dry-fit tees in XS–5XL &amp; multiple colours — ideal for branding, DTF &amp; screen print',
-				'cats'       => array( 't-shirts-ready-for-print' ),
+				'subtitle'   => 'Blank Lightweight, Heavyweight 180g, Premium 220g, Dry-Fit, Long Sleeve &amp; Kids Tees — in stock across sizes &amp; colours',
+				'cats'       => array( 'blank-t-shirts' ),
 				'link_slug'  => 't-shirts-ready-for-print',
-				'link_text'  => 'Shop Blank T-Shirts',
+				'link_text'  => 'Shop All Blank Apparel',
 				'bg_class'   => 'kb-section-white',
+				'limit'      => 8,
 			),
 			array(
 				'pill'       => '&#9889; POWER READY',
@@ -301,44 +302,38 @@ class Khubuy_Shortcodes {
 		?>
 		<div class="kb-home">
 
-			<!-- 1. HERO BANNER (Orange Gradient) -->
+			<!-- 1. HERO BANNER (Valentine's 14 Feb Print-On-Demand Campaign) -->
 			<section class="kb-hero">
 				<div class="kb-container kb-hero-grid">
 					<div class="kb-hero-content">
-						<span class="kb-hero-eyebrow"><?php echo esc_html( $opts['hero_badge'] ); ?></span>
+						<span class="kb-hero-eyebrow">&#10084;&#65039; <?php echo esc_html( $opts['hero_badge'] ); ?></span>
 						<h1 class="kb-hero-title"><?php echo esc_html( $opts['hero_title'] ); ?></h1>
 						<p class="kb-hero-subtitle"><?php echo esc_html( $opts['hero_subtitle'] ); ?></p>
 						<div class="kb-hero-ctas">
 							<a href="<?php echo esc_url( home_url( $opts['hero_cta_url'] ) ); ?>" class="kb-btn-hero-primary">
 								<?php echo esc_html( $opts['hero_cta_text'] ); ?> &rarr;
 							</a>
-							<a href="<?php echo esc_url( $deals_url ); ?>" class="kb-btn-hero-secondary">
-								&#128293; Today's Flash Deals
+							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="kb-btn-hero-secondary">
+								&#10084;&#65039; Design Your Custom Tee
 							</a>
 						</div>
 						<div class="kb-hero-perks">
+							<span>&#10003; Valentine's &amp; Event Print-On-Demand</span>
 							<span>&#10003; Free Delivery over R<?php echo esc_html( number_format( $threshold, 0 ) ); ?></span>
-							<span>&#10003; Secure Payfast &amp; EFT</span>
-							<span>&#10003; Shop Local SA</span>
+							<span>&#10003; Fast Nationwide SA Courier</span>
 						</div>
 					</div>
 
-					<div class="kb-hero-cards">
-						<a href="<?php echo esc_url( $deals_url ); ?>" class="kb-hero-promo-card">
-							<span class="kb-promo-tag kb-promo-tag-green">DAILY FLASH SALE</span>
-							<strong>Up to 60% OFF</strong>
-							<span>Fresh markdowns every day</span>
-						</a>
-						<a href="<?php echo esc_url( self::cat_url( 'load-shedding-power', $shop_url ) ); ?>" class="kb-hero-promo-card">
-							<span class="kb-promo-tag">LOAD-SHEDDING READY</span>
-							<strong>Backup Power &amp; Wi-Fi UPS</strong>
-							<span>Stay connected through outages</span>
-						</a>
-						<a href="<?php echo esc_url( self::cat_url( 'workwear', $shop_url ) ); ?>" class="kb-hero-promo-card">
-							<span class="kb-promo-tag">WORKWEAR &amp; DIY</span>
-							<strong>Tough Gear Built for SA</strong>
-							<span>Safety boots, hi-vis &amp; pro tools</span>
-						</a>
+					<div class="kb-hero-visual-card">
+						<img src="<?php echo esc_url( ! empty( $opts['hero_image_url'] ) ? $opts['hero_image_url'] : 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg' ); ?>"
+							alt="Personalised Valentine's Day black T-shirts with red print — Make 14 February Special on Khubuy" />
+						<div class="kb-hero-visual-caption">
+							<div>
+								<strong>Custom Couple &amp; Event T-Shirts</strong>
+								<span>Ready for Print-On-Demand · Sizes XS–7XL</span>
+							</div>
+							<span class="kb-hero-visual-badge">14 FEB SPECIAL</span>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -409,7 +404,8 @@ class Khubuy_Shortcodes {
 
 			<!-- 5+. CATCHY DEPARTMENT SHOWCASES -->
 			<?php foreach ( $department_showcases as $sec ) :
-				$items = self::get_products( array( 'category' => $sec['cats'], 'limit' => 4 ) );
+				$sec_limit = ! empty( $sec['limit'] ) ? (int) $sec['limit'] : 4;
+				$items     = self::get_products( array( 'category' => $sec['cats'], 'limit' => $sec_limit ) );
 				if ( empty( $items ) ) {
 					continue;
 				}
