@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     2.1.0
+ * Version:     2.2.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '2.1.0' );
+define( 'KHUBUY_SF_VERSION', '2.2.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -51,6 +51,9 @@ class Khubuy_Storefront {
 
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ), 99 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'optimize_frontend_requests' ), 120 );
+		add_action( 'wp_head', array( __CLASS__, 'render_perf_hints' ), 1 );
+		add_action( 'init', array( __CLASS__, 'trim_wp_bloat' ) );
 		add_filter( 'body_class', array( __CLASS__, 'body_classes' ) );
 
 		// Header & Footer injection.
@@ -110,16 +113,23 @@ class Khubuy_Storefront {
 			null
 		);
 
+		$css_rel = file_exists( KHUBUY_SF_PATH . 'assets/css/khubuy-storefront.min.css' )
+			? 'assets/css/khubuy-storefront.min.css'
+			: 'assets/css/khubuy-storefront.css';
+		$js_rel  = file_exists( KHUBUY_SF_PATH . 'assets/js/khubuy-storefront.min.js' )
+			? 'assets/js/khubuy-storefront.min.js'
+			: 'assets/js/khubuy-storefront.js';
+
 		wp_enqueue_style(
 			'khubuy-storefront',
-			KHUBUY_SF_URL . 'assets/css/khubuy-storefront.css',
+			KHUBUY_SF_URL . $css_rel,
 			array( 'khubuy-google-fonts' ),
 			KHUBUY_SF_VERSION
 		);
 
 		wp_enqueue_script(
 			'khubuy-storefront',
-			KHUBUY_SF_URL . 'assets/js/khubuy-storefront.js',
+			KHUBUY_SF_URL . $js_rel,
 			array( 'jquery' ),
 			KHUBUY_SF_VERSION,
 			true
@@ -142,6 +152,49 @@ class Khubuy_Storefront {
 				'waDelaySec'   => (int) $opts['whatsapp_popup_delay'],
 			)
 		);
+	}
+
+	/**
+	 * Performance: Preconnect hints for faster Google Fonts delivery.
+	 */
+	public static function render_perf_hints() {
+		echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+		echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+	}
+
+	/**
+	 * Performance: Strip unnecessary WordPress core emoji & head bloat (reduces HTTP requests).
+	 */
+	public static function trim_wp_bloat() {
+		if ( is_admin() ) {
+			return;
+		}
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_action( 'wp_head', 'rsd_link' );
+		remove_action( 'wp_head', 'wlwmanifest_link' );
+		remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+		remove_action( 'wp_head', 'wp_generator' );
+	}
+
+	/**
+	 * Performance: Dequeue unused frontend stylesheets/scripts for guests (reduces HTTP requests).
+	 */
+	public static function optimize_frontend_requests() {
+		if ( is_admin() ) {
+			return;
+		}
+		if ( ! is_user_logged_in() ) {
+			wp_deregister_style( 'dashicons' );
+		}
+		// On custom Khubuy landing pages, dequeue unused Gutenberg block styles to cut HTTP requests.
+		if ( is_front_page() || is_page( array( 'print-ready-tees', 'design-your-tee', 'deals', 'wishlist' ) ) ) {
+			wp_dequeue_style( 'wp-block-library' );
+			wp_dequeue_style( 'wp-block-library-theme' );
+			wp_dequeue_style( 'global-styles' );
+			wp_dequeue_style( 'classic-theme-styles' );
+		}
+		wp_dequeue_script( 'wp-embed' );
 	}
 
 	/**
