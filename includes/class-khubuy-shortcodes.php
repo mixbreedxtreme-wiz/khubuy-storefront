@@ -65,7 +65,7 @@ class Khubuy_Shortcodes {
 				</div>
 
 				<a href="<?php echo esc_url( $permalink ); ?>" class="kb-card-img-link">
-					<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="lazy" />
+					<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="lazy" decoding="async" />
 				</a>
 			</div>
 
@@ -352,7 +352,7 @@ class Khubuy_Shortcodes {
 
 							<div class="kb-hero-visual-card">
 								<img src="<?php echo esc_url( ! empty( $opts['hero_image_url'] ) ? $opts['hero_image_url'] : 'https://khubuy.co.za/wp-content/uploads/2027/01/khubuy-valentines-14-feb-couple.jpg' ); ?>"
-									alt="Personalised Valentine's Day black T-shirts with red print — Make 14 February Special on Khubuy" />
+									alt="Personalised Valentine's Day black T-shirts with red print — Make 14 February Special on Khubuy" fetchpriority="high" decoding="async" />
 								<div class="kb-hero-visual-caption">
 									<div>
 										<strong>Custom Couple &amp; Event T-Shirts</strong>
