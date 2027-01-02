@@ -188,6 +188,16 @@ class Khubuy_Shortcodes {
 				'limit'      => 8,
 			),
 			array(
+				'pill'       => '&#128248; CREATOR STUDIO',
+				'pill_class' => 'kb-pill-dark-orange',
+				'title'      => 'Camera Gear, Studio Lights & Creator Tech',
+				'subtitle'   => 'RGB LED video lights, tripods, gimbals, wireless mics &amp; camera accessories for content creators',
+				'cats'       => array( 'camera-studio-gear' ),
+				'link_slug'  => 'camera-studio-gear',
+				'link_text'  => 'Shop Creator Gear',
+				'bg_class'   => 'kb-section-tinted',
+			),
+			array(
 				'pill'       => '&#9889; POWER READY',
 				'pill_class' => 'kb-pill-dark-orange',
 				'title'      => 'Load-Shedding & Backup Power',
