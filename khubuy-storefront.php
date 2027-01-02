@@ -3,7 +3,7 @@
  * Plugin Name: Khubuy Storefront
  * Plugin URI:  https://khubuy.co.za
  * Description: Complete Khubuy Brand Identity UI/UX storefront for WooCommerce — sticky search header, Takealot-style homepage sections, product cards, quick view, wishlist, SA delivery estimator, and Buy Now checkout flow.
- * Version:     2.0.0
+ * Version:     2.1.0
  * Author:      Khubuy
  * Text Domain: khubuy-storefront
  * Requires at least: 6.0
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KHUBUY_SF_VERSION', '2.0.0' );
+define( 'KHUBUY_SF_VERSION', '2.1.0' );
 define( 'KHUBUY_SF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KHUBUY_SF_URL', plugin_dir_url( __FILE__ ) );
 
@@ -189,6 +189,7 @@ class Khubuy_Storefront {
 
 		$nav_categories = array(
 			array( 'label' => 'Print-Ready Tees', 'slug' => 't-shirts-ready-for-print' ),
+			array( 'label' => 'Camera & Studio', 'slug' => 'camera-studio-gear' ),
 			array( 'label' => 'Backup Power', 'slug' => 'load-shedding-power' ),
 			array( 'label' => 'Electronics', 'slug' => 'electronics' ),
 			array( 'label' => 'Beauty', 'slug' => 'beauty' ),
@@ -205,11 +206,22 @@ class Khubuy_Storefront {
 				'label' => 'T-Shirts Ready for Print',
 				'slug'  => 't-shirts-ready-for-print',
 				'subs'  => array(
+					'valentines-day-tees'  => "Valentine's Day Printed Tees",
 					'blank-t-shirts'       => 'Blank T-Shirts (145g–220g)',
 					'blank-golfers'        => 'Blank Golfers & Polos',
 					'blank-hoodies-fleece' => 'Blank Hoodies & Fleece',
 					'blank-jackets'        => 'Blank Jackets',
 					'kids-blank-apparel'   => 'Kids Print-Ready Apparel',
+				),
+			),
+			array(
+				'label' => 'Camera & Studio Gear',
+				'slug'  => 'camera-studio-gear',
+				'subs'  => array(
+					'studio-led-lights'   => 'Studio & LED Lights',
+					'tripods-gimbals'     => 'Tripods, Mounts & Gimbals',
+					'creator-microphones' => 'Microphones & Creator Audio',
+					'camera-accessories'  => 'Camera & Video Accessories',
 				),
 			),
 			array(
@@ -327,6 +339,7 @@ class Khubuy_Storefront {
 						<select name="product_cat" class="kb-search-cat" aria-label="Filter by department">
 							<option value="">All Departments</option>
 							<option value="t-shirts-ready-for-print">T-Shirts Ready for Print</option>
+							<option value="camera-studio-gear">Camera &amp; Studio Gear</option>
 							<option value="load-shedding-power">Backup Power</option>
 							<option value="electronics">Electronics</option>
 							<option value="beauty">Beauty</option>
